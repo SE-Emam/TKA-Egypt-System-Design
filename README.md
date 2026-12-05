@@ -61,7 +61,7 @@ npm install --save-dev github:SE-Emam/TKA-Egypt-System-Design#v0.2.0
 
 ## License
 
-Apache-2.0, see [LICENSE](LICENSE). The licence covers code and documentation only. It does not grant rights to the TKA Egypt name or any logo; the repository ships no logo.
+Apache-2.0, see [LICENSE](LICENSE). Section 6 of the licence grants no right to use the TKA Egypt name or marks, and the repository ships no logo.
 
 ## Change policy
 

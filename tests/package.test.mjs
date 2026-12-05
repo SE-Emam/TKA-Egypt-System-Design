@@ -10,7 +10,7 @@ test("package is installable: not private, licensed, with exports, files, types 
   assert.equal(pkg.private, undefined);
   assert.equal(pkg.license, "Apache-2.0");
   assert.ok(existsSync(root + "LICENSE"));
-  assert.match(readFileSync(root + "LICENSE", "utf8"), /Apache License/);
+  assert.match(readFileSync(root + "LICENSE", "utf8"), /Apache License\s+Version 2\.0/);
   assert.ok(pkg.exports && pkg.files && pkg.types);
   assert.ok(pkg.peerDependencies?.["@pandacss/dev"]);
   assert.ok(existsSync(root + pkg.types));
