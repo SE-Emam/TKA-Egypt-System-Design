@@ -9,7 +9,7 @@ The first integration is a portable Agent Skill at skills/tka-design-system/SKIL
 The skill supports Arabic and English. The task and supplied content determine language and direction. Arabic work must be reviewed for RTL composition, Arabic shaping, and mixed Arabic/Latin content; English work uses LTR. Do not force one language across all tasks.
 
 ## Logo policy
-The repository contains blue and white logo variants. Agents must inspect the current repository tree, verify the actual image files, and select the variant that remains legible against the chosen background. The skill intentionally does not hard-code an asset path until verified against the current tree. Agents must never reconstruct a logo from text or ask an image model to redraw it.
+The repository ships no logo yet. A logo must come from the brand owner; agents must never create, derive, recolor, or rebuild one, and must never reconstruct a logo from text or ask an image model to redraw it. If the brand owner supplies logo files, agents verify the actual image files and select the variant that remains legible against the chosen background. The skill does not hard-code an asset path.
 
 ## Source of truth
 The skill supplements, and does not override:
@@ -19,7 +19,7 @@ The skill supplements, and does not override:
 - docs/architecture.md
 - docs/accessibility-and-quality-gates.md
 - panda.config.ts and existing semantic tokens
-- Actual approved logo and font assets found in the repository
+- Approved font assets and any logo files supplied by the brand owner (the repository ships no logo)
 
 For document exports, follow docs/document-system.md and its acceptance gates. For application UI, follow the Panda CSS and accessibility contracts.
 
@@ -28,7 +28,7 @@ Agents must distinguish generated output from validated output, and automated ch
 
 ## Initial acceptance test
 Use the skill to produce a Facebook promotional banner from a supplied brief in Arabic and then a separate English brief. Check:
-1. correct logo variant and undistorted asset;
+1. any brand-owner-supplied logo is undistorted, or no logo is used (the repository ships none);
 2. exact blue and yellow anchors;
 3. language selection and RTL/LTR behavior;
 4. exact copy and no invented registration details;

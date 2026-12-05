@@ -5,6 +5,18 @@ export default defineConfig({
   include: ["./src/**/*.{ts,tsx,js,jsx}"],
   exclude: ["./src/**/*.test.*", "./src/**/*.spec.*"],
   outdir: "styled-system",
+  // This repository has no product source, so emit every recipe variant and the token layer
+  // for the committed CSS snapshot (snapshots/design-system.css, see `npm run css:check`).
+  staticCss: {
+    recipes: { button: ["*"], field: ["*"] },
+  },
+  // Single dark-mode switch for tokens, recipes and the showcase: an ancestor with data-theme="dark".
+  // Panda's default is a `.dark` class; do not mix the two.
+  conditions: {
+    extend: {
+      dark: '[data-theme="dark"] &',
+    },
+  },
   theme: {
     extend: {
       tokens: {
@@ -49,21 +61,25 @@ export default defineConfig({
           },
           green: {
             50: { value: "#E9F8EF" },
+            200: { value: "#A7E3BD", description: "Dark-mode success text on green.900 (8.6:1)" },
             700: { value: "#17663A" },
             900: { value: "#0D3B22" },
           },
           amber: {
             50: { value: "#FFF5D6" },
+            200: { value: "#FFD98A", description: "Dark-mode warning text on amber.950 (10.2:1)" },
             800: { value: "#7A4D00" },
             950: { value: "#402800" },
           },
           red: {
             50: { value: "#FFF0EF" },
+            200: { value: "#FFC9C4", description: "Dark-mode danger text on red.900 (8.1:1)" },
             700: { value: "#B42318" },
             900: { value: "#6E1611" },
           },
           info: {
             50: { value: "#EAF4FF" },
+            200: { value: "#B5D6FF", description: "Dark-mode info text on info.900 (9.0:1)" },
             700: { value: "#1759A6" },
             900: { value: "#102F56" },
           },
@@ -125,8 +141,12 @@ export default defineConfig({
           foreground: { value: { base: "{colors.neutral.800}", _dark: "{colors.neutral.100}" } },
           foregroundMuted: { value: { base: "{colors.neutral.600}", _dark: "{colors.neutral.300}" } },
           border: { value: { base: "{colors.neutral.200}", _dark: "{colors.neutral.700}" } },
-          borderStrong: { value: { base: "{colors.neutral.300}", _dark: "{colors.neutral.600}" } },
+          // Control boundaries (inputs, secondary buttons) must reach 3:1 against adjacent surfaces (WCAG 1.4.11).
+          // neutral.500 is 4.6:1+ on light surfaces and 3.5:1+ on dark surfaces. `border` stays decorative (dividers only).
+          borderStrong: { value: { base: "{colors.neutral.500}", _dark: "{colors.neutral.500}" } },
           actionPrimary: { value: "{colors.brand.500}" },
+          actionPrimaryBorder: { value: { base: "{colors.brand.500}", _dark: "{colors.brand.300}" }, description: "Boundary of the primary button. The fill stays brand blue; in dark mode the blue fill is only 2.5:1 on the surface, so the boundary lightens to carry 3:1." },
+          link: { value: { base: "{colors.brand.500}", _dark: "{colors.brand.300}" }, description: "Link text. Brand blue on light, brand.300 on dark (brand blue alone is 2.5:1 on the dark canvas)." },
           actionPrimaryHover: { value: "{colors.brand.600}" },
           actionPrimaryActive: { value: "{colors.brand.700}" },
           onActionPrimary: { value: "{colors.neutral.0}" },
@@ -135,13 +155,15 @@ export default defineConfig({
           highlight: { value: "{colors.vivid.500}" },
           onHighlight: { value: "{colors.neutral.0}" },
           focusRing: { value: { base: "{colors.brand.500}", _dark: "{colors.brand.300}" } },
-          success: { value: "{colors.green.700}" },
+          success: { value: { base: "{colors.green.700}", _dark: "{colors.green.200}" } },
           successSurface: { value: { base: "{colors.green.50}", _dark: "{colors.green.900}" } },
-          warning: { value: "{colors.amber.800}" },
+          warning: { value: { base: "{colors.amber.800}", _dark: "{colors.amber.200}" } },
           warningSurface: { value: { base: "{colors.amber.50}", _dark: "{colors.amber.950}" } },
-          danger: { value: "{colors.red.700}" },
+          danger: { value: { base: "{colors.red.700}", _dark: "{colors.red.200}" } },
+          dangerSolid: { value: "{colors.red.700}", description: "Fill for destructive buttons in both modes; pair with onDanger. `danger` is the text/border role and lightens in dark mode." },
+          onDanger: { value: "{colors.neutral.0}" },
           dangerSurface: { value: { base: "{colors.red.50}", _dark: "{colors.red.900}" } },
-          info: { value: "{colors.info.700}" },
+          info: { value: { base: "{colors.info.700}", _dark: "{colors.info.200}" } },
           infoSurface: { value: { base: "{colors.info.50}", _dark: "{colors.info.900}" } },
         },
       },
@@ -180,10 +202,10 @@ export default defineConfig({
             variant: {
               primary: {
                 background: "actionPrimary",
-                borderColor: "actionPrimary",
+                borderColor: "actionPrimaryBorder",
                 color: "onActionPrimary",
-                _hover: { background: "actionPrimaryHover", borderColor: "actionPrimaryHover" },
-                _active: { background: "actionPrimaryActive", borderColor: "actionPrimaryActive" },
+                _hover: { background: "actionPrimaryHover", borderColor: "actionPrimaryBorder" },
+                _active: { background: "actionPrimaryActive", borderColor: "actionPrimaryBorder" },
               },
               secondary: {
                 background: "surface",
@@ -198,9 +220,9 @@ export default defineConfig({
                 _hover: { background: "surfaceSubtle" },
               },
               danger: {
-                background: "danger",
+                background: "dangerSolid",
                 borderColor: "danger",
-                color: "neutral.0",
+                color: "onDanger",
                 _hover: { background: "red.900", borderColor: "red.900" },
               },
             },
@@ -234,7 +256,7 @@ export default defineConfig({
               outlineStyle: "solid",
               outlineColor: "focusRing",
               outlineOffset: "1px",
-              borderColor: "actionPrimary",
+              borderColor: "actionPrimaryBorder",
             },
             _disabled: { background: "surfaceSubtle", cursor: "not-allowed", opacity: "0.65" },
             _invalid: { borderColor: "danger" },
@@ -260,7 +282,7 @@ export default defineConfig({
     },
     "::selection": { background: "accent", color: "onAccent" },
     "a": {
-      color: "actionPrimary",
+      color: "link",
       textUnderlineOffset: "0.18em",
       _focusVisible: {
         outlineWidth: "3px",

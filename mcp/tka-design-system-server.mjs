@@ -1,9 +1,11 @@
 #!/usr/bin/env node
+import { readFileSync } from "node:fs";
 import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const PACKAGE_VERSION = JSON.parse(readFileSync(path.join(ROOT, "package.json"), "utf8")).version;
 const PROTOCOL_VERSION = "2024-11-05";
 const ALLOWED_REFERENCES = [
   "AGENTS.md",
@@ -94,7 +96,7 @@ const tools = [
   },
   {
     name: "tka_list_logo_assets",
-    description: "Discover real image assets in the current repository so the agent can choose the official blue or white TKA logo based on contrast. Does not guess filenames or modify assets.",
+    description: "Discover image files whose names look like a logo. This repository ships no logo yet, so an empty list is expected; a logo must come from the brand owner and must never be created, derived, or recolored. Does not guess filenames or modify assets.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
   },
   {
@@ -111,7 +113,7 @@ async function callTool(name, args) {
         system: "TKA Egypt design-system MCP",
         brand: { primaryBlue: "#0846ED", accentYellow: "#FEB700", supportingColors: ["white", "neutral grays"] },
         language: "Use the language requested by the task. Arabic is RTL-first; English is LTR. Isolate mixed-direction text.",
-        logo: "Use a real logo file found in this repository. Preserve its colors and aspect ratio; never redraw, recolor, crop, distort, or add effects. Select blue or white variant by background contrast.",
+        logo: "This repository ships no logo. A logo must come from the brand owner. Never create, derive, redraw, recolor, crop, distort, or add effects to a logo. If the brand owner supplies files, preserve their colors and aspect ratio and select a variant by background contrast.",
         antiAiSlop: "Avoid unrequested gradients, glow, glassmorphism, abstract blobs, fake metrics, repetitive feature cards, excessive shadows, oversized pills, and irrelevant stock-like imagery.",
         claims: "Do not invent dates, registration links, phone numbers, accreditation details, prices, or guarantees. Preserve supplied claims without presenting them as independently verified.",
         implementation: "For product UI, use Panda CSS and existing semantic tokens. Do not introduce Tailwind or an unapproved UI library.",
@@ -126,7 +128,7 @@ async function callTool(name, args) {
       const images = await findImages();
       return {
         assets: images.filter((item) => /logo|brand|tka/i.test(item.path)),
-        note: "Filename matching is discovery only, not proof of logo identity. Inspect the actual image before use.",
+        note: "This repository ships no logo; an empty list is expected. A logo must come from the brand owner. Filename matching is discovery only, not proof of logo identity.",
       };
     }
     case "tka_list_image_assets":
@@ -147,8 +149,8 @@ async function handle(message) {
       result: {
         protocolVersion: PROTOCOL_VERSION,
         capabilities: { tools: {}, resources: {} },
-        serverInfo: { name: "tka-egypt-design-system", version: "0.1.0" },
-        instructions: "Use tka_get_design_rules first. Read relevant canonical references and discover logo assets before producing a TKA deliverable. This server provides rules and repository discovery, not image generation or visual proofing.",
+        serverInfo: { name: "tka-egypt-design-system", version: PACKAGE_VERSION },
+        instructions: "Use tka_get_design_rules first. Read relevant canonical references before producing a TKA deliverable. This server provides rules and repository discovery, not image generation or visual proofing.",
       },
     });
   }

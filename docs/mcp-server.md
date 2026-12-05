@@ -37,10 +37,10 @@ Replace the example path with the real local path. Client configuration formats 
 
 ## Tools
 
-- `tka_get_design_rules`: brand anchors, language/direction rules, logo policy, anti-AI-slop restrictions, and reference paths.
+- `tka_get_design_rules`: brand anchors, language/direction rules, logo policy (no logo is shipped; it comes from the brand owner), anti-AI-slop restrictions, and reference paths.
 - `tka_list_references`: allowlisted canonical source files.
 - `tka_read_reference`: read one allowlisted file. Arbitrary paths and path traversal are rejected.
-- `tka_list_logo_assets`: discover image files with logo/brand/TKA-like names. Filename matches are hints only; inspect the actual image before deciding it is an official logo.
+- `tka_list_logo_assets`: discover image files with logo/brand/TKA-like names. The repository ships no logo yet, so an empty list is expected; a logo must come from the brand owner. Filename matches are hints only.
 - `tka_list_image_assets`: list image paths, extensions, and sizes for repository asset discovery.
 
 Canonical references are also exposed as read-only MCP resources under `tka://reference/<repository-relative-path>`.
