@@ -1,5 +1,6 @@
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { SCAN_ROOTS, scanRepository } from "./lib/banned-patterns.mjs";
 
 const root = process.cwd();
 const configPath = join(root, "panda.config.ts");
@@ -32,36 +33,9 @@ if (!config.includes('minH: "44px"')) failures.push("Accessible 44px default tar
 if (!config.includes("_focusVisible")) failures.push("Visible keyboard focus recipe is missing.");
 if (!config.includes("_motionReduce")) failures.push("Reduced-motion handling is missing.");
 
-const targetRoots = ["src/app", "src/components", "src/pages", "src/ui"];
-const extensions = new Set([".ts", ".tsx", ".js", ".jsx", ".css", ".html"]);
-const banned = [
-  ["gradient", /(?:linear|radial|conic)-gradient\s*\(/i],
-  ["glass/blur effect", /backdrop-filter\s*:|filter\s*:\s*blur\s*\(/i],
-  ["text gradient", /background-clip\s*:\s*text|-webkit-background-clip\s*:\s*text/i],
-  ["raw hex color", /#[\da-f]{3,8}\b/i],
-  ["fake placeholder copy", /lorem ipsum|your company here|insert testimonial/i],
-];
-
-function walk(dir) {
-  if (!existsSync(dir)) return [];
-  const found = [];
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    const path = join(dir, entry.name);
-    if (entry.isDirectory()) found.push(...walk(path));
-    else if ([...extensions].some((ext) => entry.name.endsWith(ext))) found.push(path);
-  }
-  return found;
-}
-
-for (const relRoot of targetRoots) {
-  for (const file of walk(join(root, relRoot))) {
-    const source = readFileSync(file, "utf8");
-    for (const [label, pattern] of banned) {
-      pattern.lastIndex = 0;
-      if (pattern.test(source)) failures.push(`${label} violation in ${file.replace(root + "/", "")}`);
-    }
-  }
-}
+const scan = scanRepository(root);
+failures.push(...scan.failures);
+console.log(`Anti-slop scanner checked ${scan.scanned} files in: ${SCAN_ROOTS.join(", ")}`);
 
 if (failures.length) {
   console.error("TKA design-system checks FAILED:");

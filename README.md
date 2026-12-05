@@ -21,7 +21,7 @@ The brand colors are not interchangeable: blue carries primary actions and links
 
 ## Start here
 
-- [Design system showcase](https://se-emam.github.io/TKA-Egypt-System-Design/) — reference for tokens, typography, accessible controls, dark mode, and RTL/LTR behavior; deployment is handled by the main-branch GitHub Pages workflow.
+- Design system showcase: not hosted. Build it locally with `npm run showcase:build`; it writes `site/index.html` (tokens, typography, accessible controls, dark mode, RTL/LTR behavior).
 
 1. [Brand and visual language](docs/brand-and-visual-language.md)
 2. [Anti-AI-Slop rules](docs/anti-ai-slop.md)
@@ -43,13 +43,35 @@ npm run showcase:build
 
 The check pipeline validates brand invariants, contrast expectations, architecture documentation, static anti-slop rules, TypeScript configuration, and Panda CSS code generation. The generated `styled-system/` directory is build output; do not hand-edit or commit it.
 
+## Install in a product
+
+The package is installable from git. It is not published to the npm registry, and the repository has no tags or releases yet, so until a release tag exists install from a branch or commit:
+
+```sh
+npm install --save-dev github:SE-Emam/TKA-Egypt-System-Design#main
+```
+
+After the owner creates a release tag (for example `v0.2.0`, matching `package.json`), pin to it instead:
+
+```sh
+npm install --save-dev github:SE-Emam/TKA-Egypt-System-Design#v0.2.0
+```
+
+`@pandacss/dev` is a peer dependency (`^1.12.1`); install it in the consuming product. The package exposes `@tka-egypt/design-system/panda.config` (the token and recipe config, shipped as TypeScript source), `@tka-egypt/design-system/documents` (the document renderers), and `@tka-egypt/design-system/mcp` (the MCP server). A registry publish would need an npm account and scope owned by the brand owner and is not done here.
+
+## License
+
+Apache-2.0, see [LICENSE](LICENSE). Section 6 of the licence grants no right to use the TKA Egypt name or marks, and the repository ships no logo.
+
 ## Change policy
 
 Changes to brand colors, semantic meanings, component recipes, exceptions, or accessibility gates require a focused pull request explaining the reason, affected surfaces, evidence, and regression coverage. No silent brand drift and no unreviewed global restyling.
 
 ## Status
 
-This repository was empty at the start of the bootstrap. This pull request establishes the baseline system contract and tooling; it does not imply that any separate TKA product site has already integrated it.
+This repository holds the baseline TKA Egypt design-system contract: brand and semantic tokens and two Panda CSS recipes (`button`, `field`) in `panda.config.ts`, the governing docs, a profile-governed document renderer, a portable agent skill, a read-only MCP server, and the quality-gate tests and CI workflows. No separate TKA product site has integrated it yet.
+
+The repository ships no logo. Logo files come only from the brand owner and must not be created, derived, recolored, or rebuilt from this repository's tokens or text. The showcase is not hosted anywhere; build it locally as described above.
 
 ## Governed document generation
 

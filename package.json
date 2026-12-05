@@ -1,11 +1,39 @@
 {
   "name": "@tka-egypt/design-system",
   "version": "0.2.0",
-  "private": true,
   "description": "Brand-governed TKA Egypt design tokens, document exporters, recipes, and quality gates.",
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SE-Emam/TKA-Egypt-System-Design.git"
+  },
+  "homepage": "https://github.com/SE-Emam/TKA-Egypt-System-Design#readme",
+  "types": "./panda.config.ts",
+  "exports": {
+    "./panda.config": {
+      "types": "./panda.config.ts",
+      "default": "./panda.config.ts"
+    },
+    "./documents": "./documents/src/renderers.mjs",
+    "./mcp": "./mcp/tka-design-system-server.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "panda.config.ts",
+    "documents/src",
+    "documents/profiles",
+    "documents/schemas",
+    "mcp",
+    "skills",
+    "docs",
+    "scripts",
+    "snapshots",
+    "AGENTS.md",
+    "README.md",
+    "LICENSE"
+  ],
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "check:system": "node --test tests/*.test.mjs && node scripts/check-design-system.mjs && node scripts/check-document-system.mjs",
@@ -15,7 +43,9 @@
     "docs:visual-check": "node scripts/check-rendered-documents.mjs",
     "typecheck": "tsc --noEmit",
     "panda:codegen": "panda codegen",
-    "check": "npm run check:system && npm run typecheck && npm run panda:codegen && npm run showcase:build",
+    "css:check": "node scripts/check-css-snapshot.mjs",
+    "css:update": "node scripts/check-css-snapshot.mjs --update",
+    "check": "npm run check:system && npm run typecheck && npm run panda:codegen && npm run css:check && npm run showcase:build",
     "showcase:build": "node scripts/build-showcase.mjs",
     "mcp:tka": "node mcp/tka-design-system-server.mjs"
   },
@@ -28,5 +58,8 @@
   "devDependencies": {
     "@pandacss/dev": "1.12.1",
     "typescript": "5.9.3"
+  },
+  "peerDependencies": {
+    "@pandacss/dev": "^1.12.1"
   }
 }
