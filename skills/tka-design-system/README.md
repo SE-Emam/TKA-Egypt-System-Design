@@ -5,10 +5,10 @@ Reusable agent instructions for creating TKA Egypt branded assets and design del
 ## Use
 1. Give your agent access to this repository or a current checkout.
 2. Install/copy the complete skills/tka-design-system/ directory into the agent's supported Skills directory.
-3. Ensure the agent can read canonical design rules and access the actual logo files.
+3. Ensure the agent can read canonical design rules. The repository ships no logo; if a deliverable needs one, supply the official logo files from the brand owner.
 4. Ask for the deliverable in natural language, for example:
 
-   Create a Facebook banner in Arabic for a free beginner course on using AI to manage daily tasks and business. Sessions are every Saturday at 6:00 PM. Emphasize practical projects and the TKA-Egypt certificate claim. Follow the official TKA design system and use the correct logo from the repository.
+   Create a Facebook banner in Arabic for a free beginner course on using AI to manage daily tasks and business. Sessions are every Saturday at 6:00 PM. Emphasize practical projects and the TKA-Egypt certificate claim. Follow the official TKA design system. Use the official logo only if you supply it from the brand owner.
 
 5. Require the agent to return the actual exported file and a PASS/PARTIAL/FAIL report.
 
