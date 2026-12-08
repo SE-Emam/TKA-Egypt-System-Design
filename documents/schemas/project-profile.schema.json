@@ -76,7 +76,7 @@
         },
         "formats": {
           "type": "array",
-          "minItems": 5,
+          "minItems": 1,
           "uniqueItems": true,
           "items": {
             "enum": [

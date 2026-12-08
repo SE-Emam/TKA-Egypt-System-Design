@@ -17,6 +17,9 @@ const ALLOWED_REFERENCES = [
   "docs/document-system.md",
   "docs/agent-skill.md",
   "panda.config.ts",
+  "tokens.json",
+  "docs/components.md",
+  "src/recipes/index.ts",
   "skills/tka-design-system/SKILL.md",
 ];
 const IMAGE_EXTENSIONS = new Set([".png", ".jpg", ".jpeg", ".webp", ".svg", ".avif"]);
@@ -52,6 +55,15 @@ async function readReference(reference) {
   return readFile(path.join(ROOT, reference), "utf8");
 }
 
+function brandAnchors(artifact) {
+  return {
+    primaryBlue: artifact.colors["brand.500"],
+    accentYellow: artifact.colors["accent.500"],
+    supportingColors: ["white", "neutral grays"],
+    source: "tokens.json",
+  };
+}
+
 async function findImages(directory = ROOT, relative = "") {
   const entries = await readdir(directory, { withFileTypes: true });
   const found = [];
@@ -77,6 +89,11 @@ const tools = [
   {
     name: "tka_get_design_rules",
     description: "Return the canonical TKA Egypt brand anchors and the governing reference paths. Use these rules before creating or reviewing any TKA design.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+  },
+  {
+    name: "tka_get_tokens",
+    description: "Return the generated token artifact (tokens.json): palette values, semantic roles resolved for light and dark, and the spacing, radius, shadow, duration, z-index and breakpoint scales. These are the values the system ships; read them instead of restating them from memory.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
   },
   {
@@ -111,7 +128,8 @@ async function callTool(name, args) {
     case "tka_get_design_rules":
       return {
         system: "TKA Egypt design-system MCP",
-        brand: { primaryBlue: "#0846ED", accentYellow: "#FEB700", supportingColors: ["white", "neutral grays"] },
+        brand: brandAnchors(JSON.parse(await readReference("tokens.json"))),
+        tokenArtifact: "tokens.json (generated from panda.config.ts; read it instead of restating values)",
         language: "Use the language requested by the task. Arabic is RTL-first; English is LTR. Isolate mixed-direction text.",
         logo: "This repository ships no logo. A logo must come from the brand owner. Never create, derive, redraw, recolor, crop, distort, or add effects to a logo. If the brand owner supplies files, preserve their colors and aspect ratio and select a variant by background contrast.",
         antiAiSlop: "Avoid unrequested gradients, glow, glassmorphism, abstract blobs, fake metrics, repetitive feature cards, excessive shadows, oversized pills, and irrelevant stock-like imagery.",
@@ -119,6 +137,8 @@ async function callTool(name, args) {
         implementation: "For product UI, use Panda CSS and existing semantic tokens. Do not introduce Tailwind or an unapproved UI library.",
         references: ALLOWED_REFERENCES,
       };
+    case "tka_get_tokens":
+      return JSON.parse(await readReference("tokens.json"));
     case "tka_list_references":
       return { references: ALLOWED_REFERENCES };
     case "tka_read_reference":
