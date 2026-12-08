@@ -1,9 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { contrast, paletteColor, semanticColor } from "./helpers/tokens.mjs";
 
 const config = readFileSync(new URL("../panda.config.ts", import.meta.url), "utf8");
+// The recipes moved to src/recipes (one module per component); these checks follow them there.
+const recipeSource = (name) => readFileSync(new URL("../src/recipes/" + name + ".ts", import.meta.url), "utf8");
+const allRecipes = readdirSync(new URL("../src/recipes/", import.meta.url))
+  .filter((name) => name.endsWith(".ts") && name !== "index.ts")
+  .map((name) => recipeSource(name.replace(/\.ts$/, "")))
+  .join("\n");
 const brandDocs = readFileSync(new URL("../docs/brand-and-visual-language.md", import.meta.url), "utf8");
 const antiSlop = readFileSync(new URL("../docs/anti-ai-slop.md", import.meta.url), "utf8");
 const architecture = readFileSync(new URL("../docs/architecture.md", import.meta.url), "utf8");
@@ -30,10 +36,11 @@ test("semantic roles reference canonical palette tokens", () => {
 });
 
 test("shared interaction recipes provide focus, disabled, touch-target and reduced-motion states", () => {
-  assert.match(config, /minH: "44px"/);
-  assert.match(config, /_focusVisible/);
-  assert.match(config, /_disabled/);
-  assert.match(config, /_motionReduce/);
+  assert.match(allRecipes, /minH: "control"/);
+  assert.match(config, /control: \{ value: "44px"/);
+  assert.match(allRecipes, /_focusVisible/);
+  assert.match(allRecipes, /_disabled/);
+  assert.match(allRecipes, /_motionReduce/);
 });
 
 test("anti-slop standard explicitly rejects generic decorative patterns", () => {
@@ -105,12 +112,18 @@ test("every status role defines an explicit dark value", () => {
   }
 });
 
-test("dark mode has one switch: Panda's dark condition is the showcase's data-theme attribute", () => {
+test("dark mode has one switch: Panda's dark condition is the only theme mechanism", () => {
   assert.match(darkCondition, /^\[data-theme=["']?dark["']?\] &$/);
   const showcase = readFileSync(new URL("../showcase/index.template.html", import.meta.url), "utf8");
-  assert.match(showcase, /\[data-theme=dark\]\{/);
+  // The page keeps no palette of its own: it consumes token variables and lets the
+  // generated token layer own both modes.
+  assert.doesNotMatch(showcase, /:root\{/);
+  assert.match(showcase, /var\(--colors-/);
   assert.match(showcase, /dataset\.theme/);
   assert.doesNotMatch(showcase, /classList\.(?:add|toggle|remove)\(["']dark["']\)/);
+  const tokensCss = readFileSync(new URL("../tokens.css", import.meta.url), "utf8");
+  assert.match(tokensCss, /\[data-theme="dark"\] \{/);
+  assert.match(tokensCss, /--colors-canvas: var\(--colors-neutral-950\)/);
 });
 
 test("showcase dark status colors are the dark token values, not private hexes", async () => {
@@ -161,11 +174,30 @@ for (const mode of modes) {
 }
 
 test("recipes use the 3:1 boundary tokens", () => {
-  const field = config.slice(config.indexOf("field: {"));
+  const button = recipeSource("button");
+  const field = recipeSource("field");
   assert.match(field, /borderColor: "borderStrong"/);
-  const secondary = config.slice(config.indexOf("secondary: {"), config.indexOf("quiet: {"));
-  assert.match(secondary, /borderColor: "borderStrong"/);
-  const primary = config.slice(config.indexOf("primary: {"), config.indexOf("secondary: {"));
-  assert.match(primary, /borderColor: "actionPrimaryBorder"/);
+  assert.match(button, /borderColor: "borderStrong"/, "the secondary variant uses the strong border");
+  assert.match(button, /borderColor: "actionPrimaryBorder"/, "the primary variant uses the primary boundary token");
   assert.match(config, /"a": \{\s*color: "link"/);
+});
+
+test("component recipes live in src/recipes and the config only imports them", () => {
+  const recipeDir = new URL("../src/recipes/", import.meta.url);
+  const files = readdirSync(recipeDir).filter((name) => name.endsWith(".ts") && name !== "index.ts");
+  assert.ok(files.length >= 13, "expected one module per recipe, found " + files.length);
+  const index = readFileSync(new URL("index.ts", recipeDir), "utf8");
+  for (const file of files) {
+    const name = file.replace(/\.ts$/, "");
+    assert.match(index, new RegExp('from "./' + name + '\\.ts"'), "src/recipes/index.ts does not re-export " + file);
+  }
+  // The registry is the single source: every recipe module carries a className, and the config does
+  // not define one inline any more.
+  for (const file of files) {
+    const body = readFileSync(new URL(file, recipeDir), "utf8");
+    assert.match(body, /className: "tka-/, file + " does not define a tka-* recipe");
+  }
+  assert.match(config, /import \{ recipes \} from "\.\/src\/recipes\/index\.ts";/, "panda.config.ts must import the recipe registry");
+  assert.doesNotMatch(config, /className: "tka-/, "a recipe is still defined inline in panda.config.ts");
+  assert.match(config, /^\s+recipes,$/m, "panda.config.ts must register the imported recipe map");
 });

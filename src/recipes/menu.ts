@@ -1,0 +1,61 @@
+// menu recipe (DS-1). Variants, states, focus and disabled behaviour live with the styles;
+// docs/components.md is the contract for this component.
+export const menu = {
+  className: "tka-menu",
+  description:
+    "Disclosure menu for a short list of actions. The trigger owns aria-haspopup/aria-expanded; ArrowDown opens and focuses the first item, ArrowUp/Down cycle, Escape closes and returns focus to the trigger.",
+  slots: ["root", "list", "item", "separator"],
+  base: {
+    root: { position: "relative", display: "inline-flex" },
+    list: {
+      position: "absolute",
+      insetInlineStart: "0",
+      insetBlockStart: "calc(100% + 4px)",
+      zIndex: "dropdown",
+      minWidth: "menu",
+      margin: "0",
+      padding: "1",
+      listStyle: "none",
+      background: "surface",
+      borderWidth: "hairline",
+      borderStyle: "solid",
+      borderColor: "border",
+      borderRadius: "surface",
+      boxShadow: "raised",
+      "&[hidden]": { display: "none" },
+    },
+    item: {
+      display: "flex",
+      alignItems: "center",
+      gap: "2",
+      width: "100%",
+      minHeight: "control",
+      paddingBlock: "1",
+      paddingInline: "2",
+      border: "0",
+      borderRadius: "control",
+      background: "transparent",
+      color: "foreground",
+      fontFamily: "body",
+      fontSize: "body",
+      textAlign: "start",
+      cursor: "pointer",
+      _hover: { background: "surfaceSubtle" },
+      _focusVisible: {
+        outlineWidth: "focus",
+        outlineStyle: "solid",
+        outlineColor: "focusRing",
+        outlineOffset: "1",
+      },
+      _disabled: { color: "foregroundMuted", cursor: "not-allowed" },
+    },
+    separator: { height: "1px", marginBlock: "1", background: "border", border: "0" },
+  },
+  variants: {
+    size: {
+      sm: { item: { minHeight: "controlSm", fontSize: "caption" } },
+      md: {},
+    },
+  },
+  defaultVariants: { size: "md" },
+};
