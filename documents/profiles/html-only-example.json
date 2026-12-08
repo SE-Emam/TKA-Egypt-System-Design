@@ -1,0 +1,22 @@
+{
+  "$schema": "../schemas/project-profile.schema.json",
+  "id": "html-only-example",
+  "name": "TKA Egypt — HTML only",
+  "extends": "tka-default",
+  "brand": {
+    "tokenSource": "panda.config.ts",
+    "protectedAnchors": [
+      "brand.500",
+      "accent.500"
+    ],
+    "allowAnchorOverrides": false
+  },
+  "documentDefaults": {
+    "language": "ar",
+    "direction": "rtl",
+    "formats": [
+      "html",
+      "markdown"
+    ]
+  }
+}

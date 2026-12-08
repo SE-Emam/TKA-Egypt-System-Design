@@ -2,49 +2,305 @@
 <html lang="en" dir="ltr" data-theme="light">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="TKA Egypt design system: canonical tokens, accessible controls, and RTL/LTR behavior.">
+<meta name="description" content="TKA Egypt design system: canonical tokens, components, RTL/LTR behaviour and the quality gates behind them.">
 <title>TKA Egypt — Design System Showcase</title>
+<style>/*__FONTS_CSS__*/</style>
+<style>/*__GENERATED_CSS__*/</style>
 <style>
-:root{--brand-blue:__BRAND_BLUE__;--brand-blue-light:__BRAND_BLUE_LIGHT__;--brand-yellow:__BRAND_YELLOW__;--n0:__NEUTRAL_0__;--n50:__NEUTRAL_50__;--n100:__NEUTRAL_100__;--n200:__NEUTRAL_200__;--n300:__NEUTRAL_300__;--n600:__NEUTRAL_600__;--n700:__NEUTRAL_700__;--n800:__NEUTRAL_800__;--n900:__NEUTRAL_900__;--n950:__NEUTRAL_950__;--green50:__GREEN_50__;--green200:__GREEN_200__;--green700:__GREEN_700__;--green900:__GREEN_900__;--amber50:__AMBER_50__;--amber200:__AMBER_200__;--amber800:__AMBER_800__;--amber950:__AMBER_950__;--red50:__RED_50__;--red200:__RED_200__;--red700:__RED_700__;--red900:__RED_900__;--font:"__FONT_NAME__","Segoe UI",system-ui,sans-serif;--canvas:var(--n0);--surface:var(--n50);--ink:var(--n800);--muted:var(--n600);--border:var(--n200);--status-ok:var(--green700);--status-warn:var(--amber800);--status-bad:var(--red700);--focus:var(--brand-blue);font-family:var(--font);color:var(--ink);background:var(--canvas)}
-[data-theme=dark]{--canvas:var(--n950);--surface:var(--n900);--ink:var(--n100);--muted:var(--n300);--border:var(--n700);--status-ok:var(--green200);--status-warn:var(--amber200);--status-bad:var(--red200);--focus:var(--brand-blue-light)}
-*{box-sizing:border-box}html{background:var(--canvas);color:var(--ink);scroll-behavior:smooth}body{margin:0;font-family:var(--font);line-height:1.65}a{color:var(--brand-blue);text-underline-offset:.2em}[data-theme=dark] a{color:var(--brand-blue-light)}button,input{font:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.shell{width:min(100% - 2rem,72rem);margin-inline:auto}.masthead{border-block-end:1px solid var(--border)}.masthead-inner{min-height:5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}.wordmark{display:flex;align-items:center;gap:.7rem;color:var(--ink);font-weight:750;text-decoration:none}.mark{width:1rem;height:1rem;background:var(--brand-blue);border-inline-end:.28rem solid var(--brand-yellow)}.wordmark small{display:block;color:var(--muted);font-size:.7rem;font-weight:500;letter-spacing:.08em}.actions{display:flex;flex-wrap:wrap;gap:.5rem}.button{min-height:2.7rem;padding:.5rem .85rem;border:1px solid var(--border);border-radius:.3rem;background:var(--canvas);color:var(--ink);cursor:pointer}.primary{background:var(--brand-blue);border-color:var(--brand-blue);color:var(--n0);font-weight:650}.accent{background:var(--brand-yellow);border-color:var(--brand-yellow);color:var(--n900);font-weight:650}.intro{padding-block:clamp(2.5rem,6vw,4.75rem);border-block-end:1px solid var(--border)}.eyebrow,.num{color:var(--brand-blue);font-size:.8rem;font-weight:750;letter-spacing:.07em;text-transform:uppercase}h1{max-width:16ch;margin:.6rem 0 1rem;font-size:clamp(2.2rem,5vw,4.2rem);line-height:1.12;letter-spacing:-.04em}.intro p{max-width:64ch;color:var(--muted);font-size:1.1rem}.section{padding-block:2.5rem;border-block-end:1px solid var(--border)}.section-head{display:grid;grid-template-columns:minmax(7rem,.3fr) 1fr;gap:1rem;align-items:baseline;margin-block-end:1.5rem}h2{margin:0;font-size:clamp(1.45rem,3vw,2rem);line-height:1.25}h3{margin:.1rem 0 .4rem;font-size:1rem}.tokens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}.token{border-block-start:3px solid var(--border);padding-block-start:.6rem;min-width:0}.swatch{height:4.5rem;border:1px solid var(--border);margin-block-end:.6rem}.token strong,.token code{display:block;overflow-wrap:anywhere}.token code,.muted{color:var(--muted)}.token code{font-size:.82rem}.type-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:2rem}.display{font-size:clamp(2rem,4vw,3.2rem);font-weight:750;line-height:1.2}.sample{padding-block:1rem;border-block-end:1px solid var(--border)}.meta{display:grid;grid-template-columns:8rem 1fr;gap:.55rem;font-size:.9rem}.meta dt{color:var(--muted)}.meta dd{margin:0}.row{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-block:1rem}.field{display:grid;gap:.4rem;max-width:26rem;margin-block-start:1.4rem}.field input{min-height:2.7rem;padding:.6rem .7rem;border:1px solid var(--border);border-radius:.3rem;background:var(--canvas);color:var(--ink)}.statuses{display:flex;flex-wrap:wrap;gap:.7rem 1.4rem;padding-block:1rem;border-block-start:1px solid var(--border)}.status{display:inline-flex;align-items:center;gap:.4rem}.status:before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:currentColor}.ok{color:var(--status-ok)}.warn{color:var(--status-warn)}.bad{color:var(--status-bad)}.directions{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.direction{padding:1rem;background:var(--surface);border-inline-start:3px solid var(--brand-yellow)}.direction p{margin-block-end:0}footer{padding-block:2rem;color:var(--muted);font-size:.9rem}@media(max-width:42rem){.masthead-inner{align-items:flex-start;flex-direction:column;padding-block:1rem}.section-head{grid-template-columns:1fr;gap:.25rem}.tokens{grid-template-columns:repeat(2,minmax(0,1fr))}.type-grid,.directions{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* Page shell only. Every component below is styled by the generated recipe CSS above and
+   every colour comes from a semantic token variable. This block contains no palette. */
+.shell{width:min(calc(100% - 2rem),72rem);margin-inline:auto}
+.masthead{border-block-end:1px solid var(--colors-border);background:var(--colors-canvas);position:sticky;inset-block-start:0;z-index:var(--z-index-sticky)}
+.masthead-inner{min-height:4.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.wordmark{display:flex;align-items:center;gap:.7rem;color:var(--colors-foreground);font-weight:600;text-decoration:none}
+.wordmark small{display:block;color:var(--colors-foreground-muted);font-size:.7rem;font-weight:500;letter-spacing:.08em}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.intro{padding-block:clamp(2.5rem,6vw,4.5rem);border-block-end:1px solid var(--colors-border)}
+.eyebrow,.num{color:var(--colors-link);font-size:.8rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase}
+h1{font-family:var(--fonts-display);max-width:22ch;margin:.6rem 0 1rem;font-size:var(--font-sizes-display);line-height:1.12;letter-spacing:-.02em}
+.intro p{max-width:64ch;color:var(--colors-foreground-muted);font-size:1.1rem}
+.section{padding-block:clamp(2rem,4vw,3rem);border-block-end:1px solid var(--colors-border)}
+.section-head{display:grid;grid-template-columns:minmax(7rem,.3fr) 1fr;gap:1rem;align-items:baseline;margin-block-end:1.5rem}
+h2{margin:0;font-family:var(--fonts-heading);font-size:clamp(1.4rem,3vw,2rem);line-height:1.25}
+h3{margin:0 0 .4rem;font-size:1rem;font-family:var(--fonts-heading)}
+.lede{max-width:70ch;color:var(--colors-foreground-muted);margin-block:0 1.25rem}
+.example{border:1px solid var(--colors-border);border-radius:var(--radii-surface);padding:1.25rem;background:var(--colors-surface);margin-block-end:1rem}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
+.stack{display:grid;gap:1rem;max-width:36rem}
+.notes{margin:0;padding-inline-start:1.1rem;color:var(--colors-foreground-muted);font-size:.9rem}
+.notes li{margin-block:.2rem}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.25rem}
+table.tokens{width:100%;border-collapse:collapse;font-size:.85rem}
+table.tokens th,table.tokens td{border-block-end:1px solid var(--colors-border);padding:.45rem .6rem;text-align:start}
+table.tokens th{font-weight:600;color:var(--colors-foreground)}
+table.tokens td code{color:var(--colors-foreground-muted)}
+.swatch{width:2.4rem;height:1.2rem;border:1px solid var(--colors-border);border-radius:var(--radii-control);display:inline-block;vertical-align:middle}
+.quote{font-family:var(--fonts-quote);font-size:1.35rem;line-height:var(--line-heights-relaxed);margin:0;padding-inline-start:1rem;color:var(--colors-foreground)}
+.tooltip-wrap{position:relative;display:inline-flex}
+.tooltip-wrap [role="tooltip"][hidden]{display:none}
+.directions{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.direction{padding:1rem;background:var(--colors-surface-subtle);border-radius:var(--radii-control)}
+footer{padding-block:2rem;color:var(--colors-foreground-muted);font-size:.9rem}
+.skip{position:absolute;inset-inline-start:-9999px}
+.skip:focus{inset-inline-start:1rem;inset-block-start:1rem;background:var(--colors-surface);padding:.5rem 1rem;z-index:var(--z-index-toast);outline:var(--border-widths-focus) solid var(--colors-focus-ring);outline-offset:.25rem}
+@media(max-width:42rem){.section-head{grid-template-columns:1fr;gap:.25rem}.directions{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+<!--__ICON_SPRITE__-->
+<a class="skip" href="#main">Skip to content</a>
 <header class="masthead"><div class="shell masthead-inner">
-<a class="wordmark" href="#top"><span class="mark" aria-hidden="true"></span><span>TKA Egypt<small>DESIGN SYSTEM</small></span></a>
-<div class="actions"><button class="button" id="direction" type="button" aria-pressed="false">Switch to Arabic RTL</button><button class="button" id="theme" type="button" aria-pressed="false">Use dark mode</button></div>
+<a class="wordmark" href="#top"><span>TKA Egypt<small>DESIGN SYSTEM</small></span></a>
+<nav class="actions" aria-label="Showcase controls">
+<button class="tka-button tka-button--variant_secondary tka-button--size_sm" id="direction" type="button" aria-pressed="false">Switch to Arabic RTL</button>
+<button class="tka-button tka-button--variant_secondary tka-button--size_sm" id="theme" type="button" aria-pressed="false">Use dark mode</button>
+</nav>
 </div></header>
-<main id="top" class="shell">
-<section class="intro"><div class="eyebrow" data-en="BRAND · TOKENS · RULES" data-ar="الهوية · الرموز · القواعد">BRAND · TOKENS · RULES</div>
+<main id="main" class="shell">
+<section class="intro" id="top"><p class="eyebrow">Brand · tokens · components · gates</p>
 <h1 data-en="One identity. Consistent by design." data-ar="هوية واحدة. اتساق مقصود.">One identity. Consistent by design.</h1>
-<p data-en="The working reference for TKA Egypt brand anchors, typography, accessible controls, and direction-aware content. Panda CSS owns the canonical tokens and recipes; this showcase consumes extracted values instead of maintaining a second palette." data-ar="المرجع العملي لثوابت هوية TKA Egypt والخطوط وعناصر التحكم الميسّرة والمحتوى الداعم لاتجاه الكتابة. يحتفظ Panda CSS بالرموز والوصفات المعتمدة، وتستهلك صفحة العرض القيم المستخرجة دون إنشاء لوحة ألوان ثانية.">The working reference for TKA Egypt brand anchors, typography, accessible controls, and direction-aware content. Panda CSS is the implementation layer; the TKA identity remains the source of visual decisions.</p></section>
-<section class="section"><div class="section-head"><span class="num">01 / IDENTITY</span><h2 data-en="Canonical brand anchors" data-ar="ثوابت الهوية المعتمدة">Canonical brand anchors</h2></div>
-<div class="tokens">
-<div class="token"><div class="swatch" style="background:var(--brand-blue)"></div><strong>Brand blue</strong><code>__BRAND_BLUE__</code><p class="muted" data-en="Primary actions and links." data-ar="للإجراءات الأساسية والروابط.">Primary actions and links.</p></div>
-<div class="token"><div class="swatch" style="background:var(--brand-yellow)"></div><strong>Brand yellow</strong><code>__BRAND_YELLOW__</code><p class="muted" data-en="Restrained accent; pair with dark text." data-ar="إبراز محدود مع نص داكن.">Restrained accent; pair with dark text.</p></div>
-<div class="token"><div class="swatch" style="background:var(--n0)"></div><strong>White</strong><code>__NEUTRAL_0__</code><p class="muted" data-en="Canvas and clear surfaces." data-ar="لخلفية الصفحة والأسطح.">Canvas and clear surfaces.</p></div>
-<div class="token"><div class="swatch" style="background:var(--n200)"></div><strong>Neutral border</strong><code>__NEUTRAL_200__</code><p class="muted" data-en="Structure without decorative elevation." data-ar="للتنظيم دون ظلال زخرفية.">Structure without decorative elevation.</p></div>
-</div><p class="muted" data-en="Values are injected from panda.config.ts at build time. This showcase has no second palette." data-ar="تُحقن القيم من panda.config.ts أثناء البناء. لا توجد لوحة ألوان ثانية.">Values are injected from panda.config.ts at build time. This showcase has no second palette.</p></section>
-<section class="section"><div class="section-head"><span class="num">02 / TYPE</span><h2 data-en="Editorial hierarchy, practical reading" data-ar="تدرّج تحريري وقراءة عملية">Editorial hierarchy, practical reading</h2></div>
-<div class="type-grid"><div><div class="sample"><div class="display" data-en="Clear first. Decorative last." data-ar="الوضوح أولًا، والزخرفة أخيرًا.">Clear first. Decorative last.</div><p class="muted" data-en="Weight and measure, not visual effects." data-ar="الوزن والمقاس، لا المؤثرات البصرية.">Weight and measure, not visual effects.</p></div>
-<p data-en="Arabic is a first-class script. Long text, Latin terms, URLs, and code must preserve reading order in both directions." data-ar="العربية اتجاه أساسي. يجب أن يحافظ النص الطويل والمصطلحات اللاتينية والروابط والشفرة على ترتيب القراءة في الاتجاهين.">Arabic is a first-class script. Long text, Latin terms, URLs, and code must preserve reading order in both directions.</p></div>
-<dl class="meta"><dt>Body token</dt><dd>fonts.body</dd><dt>Heading token</dt><dd>fonts.heading</dd><dt>Configured family</dt><dd>__FONT_NAME__</dd><dt>Fallback</dt><dd>Segoe UI / system UI</dd><dt>Line length</dt><dd>64ch</dd><dt>Focus</dt><dd>Visible 3px outline</dd></dl></div></section>
-<section class="section"><div class="section-head"><span class="num">03 / CONTROLS</span><h2 data-en="Accessible states and restrained color" data-ar="حالات واضحة وألوان منضبطة">Accessible states and restrained color</h2></div>
-<div class="row"><button class="button primary" data-en="Primary action" data-ar="إجراء أساسي">Primary action</button><button class="button" data-en="Secondary action" data-ar="إجراء ثانوي">Secondary action</button><button class="button accent" data-en="Accent action" data-ar="إجراء إبراز">Accent action</button></div>
-<label class="field"><span data-en="Example field" data-ar="حقل تجريبي">Example field</span><input type="text" placeholder="TKA-2026 / API"></label>
-<div class="statuses"><span class="status ok" data-en="Ready" data-ar="جاهز">Ready</span><span class="status warn" data-en="Review required" data-ar="يتطلب مراجعة">Review required</span><span class="status bad" data-en="Blocked" data-ar="متوقف">Blocked</span></div>
-<p class="muted" data-en="Status uses text and shape. Keyboard focus and reduced motion are part of the system." data-ar="تعتمد الحالة على النص والشكل. تركيز لوحة المفاتيح وتقليل الحركة جزء من النظام.">Status uses text and shape. Keyboard focus and reduced motion are part of the system.</p></section>
-<section class="section"><div class="section-head"><span class="num">04 / DIRECTION</span><h2 data-en="RTL and LTR are explicit" data-ar="اتجاها RTL وLTR مقصودان">RTL and LTR are explicit</h2></div>
-<div class="directions"><div class="direction" dir="rtl"><h3>العربية — RTL</h3><p>نص عربي مع API وTKA-2026 للحفاظ على ترتيب القراءة.</p></div><div class="direction" dir="ltr"><h3>English — LTR</h3><p>Mixed content stays readable: العربية, API, URLs, and code.</p></div></div>
-<p class="muted" data-en="Switch page direction above, then change theme to check surface contrast." data-ar="غيّر اتجاه الصفحة من الأعلى، ثم بدّل المظهر لمراجعة التباين.">Switch page direction above, then change theme to check surface contrast.</p></section>
+<p data-en="The working reference for TKA Egypt brand anchors, type, components and direction-aware content. Every value on this page is injected from tokens.json, which Panda CSS generates from panda.config.ts; the page keeps no palette of its own." data-ar="المرجع العملي لثوابت هوية TKA Egypt والخطوط والمكوّنات والمحتوى الداعم لاتجاه الكتابة. كل قيمة في هذه الصفحة تُحقن من tokens.json الذي يولّده Panda CSS من panda.config.ts، ولا تحتفظ الصفحة بلوحة ألوان خاصة بها.">The working reference for TKA Egypt brand anchors, type, components and direction-aware content. Every value on this page is injected from tokens.json, which Panda CSS generates from panda.config.ts; the page keeps no palette of its own.</p></section>
+
+<section class="section" id="tokens"><div class="section-head"><span class="num">01 / Tokens</span><h2>Brand anchors and semantic roles</h2></div>
+<p class="lede">Components use roles, never palette values. The two anchors are immutable; the roles that carry them change between modes so contrast holds.</p>
+<div class="grid-2">
+<div><h3>Anchors</h3><table class="tokens"><caption class="tokens-caption">Palette tokens, from tokens.json</caption><thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Sample</th></tr></thead><tbody>__ANCHOR_ROWS__</tbody></table></div>
+<div><h3>Semantic roles</h3><table class="tokens"><caption>Light and dark values, from tokens.json</caption><thead><tr><th scope="col">Role</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody>__SEMANTIC_ROWS__</tbody></table></div>
+</div></section>
+
+<section class="section" id="scales"><div class="section-head"><span class="num">02 / Scales</span><h2>Spacing, elevation, motion, layering, breakpoints</h2></div>
+<p class="lede">These are the whole scale. They replace Panda's defaults, and <code>strictTokens</code> turns an off-scale value into a compile error rather than a review comment.</p>
+<div class="grid-2">
+<div><h3>Spacing</h3><table class="tokens"><thead><tr><th scope="col">Step</th><th scope="col">Value</th><th scope="col">Variable</th></tr></thead><tbody>__SPACING_ROWS__</tbody></table></div>
+<div><h3>Elevation, motion, layers, breakpoints</h3><table class="tokens"><thead><tr><th scope="col">Group</th><th scope="col">Token</th><th scope="col">Value</th></tr></thead><tbody>__SCALE_ROWS__</tbody></table></div>
+</div></section>
+
+<section class="section" id="type"><div class="section-head"><span class="num">03 / Type</span><h2>Editorial hierarchy, practical reading</h2></div>
+<div class="grid-2"><div>
+<p style="font-family:var(--fonts-display);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:600;line-height:1.2;margin:0" data-en="Clear first. Decorative last." data-ar="الوضوح أولًا، والزخرفة أخيرًا.">Clear first. Decorative last.</p>
+<p class="lede" data-en="Display uses El Messiri, body and UI use Readex Pro. Both are self-hosted from fonts/ with metric-matched fallbacks, so this line never renders in a system font." data-ar="العناوين الكبيرة بخط المسيري، والنص والعناصر بخط ريدكس برو. الاثنان مستضافان محليًا مع بدائل مطابقة للمقاسات، فلا يظهر هذا السطر بخط النظام.">Display uses El Messiri, body and UI use Readex Pro. Both are self-hosted from fonts/ with metric-matched fallbacks, so this line never renders in a system font.</p>
+<blockquote class="quote" dir="rtl">﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾</blockquote>
+</div>
+<dl class="notes"><dt>fonts.body</dt><dd>Readex Pro, self-hosted, 200-700</dd><dt>fonts.display</dt><dd>El Messiri, self-hosted, 400-700</dd><dt>fonts.quote</dt><dd>Amiri, lazy, quotes only</dd><dt>Fallbacks</dt><dd>metric-matched, size-adjust from font metrics</dd><dt>Measure</dt><dd>64ch</dd></dl></div></section>
+
+<section class="section" id="component-button"><div class="section-head"><span class="num">04 / Button</span><h2>Button</h2></div>
+<p class="lede">Variants: primary, secondary, quiet, danger. Sizes: sm, md, lg. States: hover, active, focus-visible, disabled. One primary action per context.</p>
+<div class="example"><div class="row">
+<button class="tka-button tka-button--variant_primary tka-button--size_md" type="button">Primary action</button>
+<button class="tka-button tka-button--variant_secondary tka-button--size_md" type="button">Secondary</button>
+<button class="tka-button tka-button--variant_quiet tka-button--size_md" type="button">Quiet</button>
+<button class="tka-button tka-button--variant_danger tka-button--size_md" type="button">Delete</button>
+<button class="tka-button tka-button--variant_primary tka-button--size_sm" type="button">Small</button>
+<button class="tka-button tka-button--variant_primary tka-button--size_lg" type="button">Large</button>
+<button class="tka-button tka-button--variant_primary tka-button--size_md" type="button" disabled>Disabled</button>
+</div></div>
+<ul class="notes"><li>Default target height 44px; the ring is 3px with a 4px offset and never removed.</li><li>Enter and Space activate; the control is a native <code>button</code> or <code>a</code>, never a clickable div.</li></ul></section>
+
+<section class="section" id="component-link"><div class="section-head"><span class="num">05 / Link</span><h2>Link</h2></div>
+<p class="lede">Variants: inline, standalone, quiet. Tones: brand, neutral. Underlined by default so a link is distinguishable without colour.</p>
+<div class="example"><p style="margin:0 0 .75rem">A sentence with an <a class="tka-link" href="#component-link">inline link</a> and a <a class="tka-link tka-link--tone_neutral" href="#component-link">neutral one</a>.</p>
+<div class="row"><a class="tka-link tka-link--variant_standalone" href="#component-link">Standalone link<svg class="tka-icon tka-icon--size_sm" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a><a class="tka-link tka-link--variant_quiet" href="#component-link">Quiet link</a></div></div>
+<ul class="notes"><li>Focus-visible ring on the link box; the underline stays on hover.</li><li>An icon inside a link is decorative (<code>aria-hidden</code>); the link text is the accessible name.</li></ul></section>
+
+<section class="section" id="component-form-field"><div class="section-head"><span class="num">06 / Form field</span><h2>Form field, input and select</h2></div>
+<p class="lede">The wrapper associates the label, help text and error with the control through <code>for</code> and <code>aria-describedby</code>. States: default, focus, invalid, disabled, required.</p>
+<div class="example"><div class="grid-2">
+<div class="tka-form-field__root"><label class="tka-form-field__label" for="field-name">Project name <span class="tka-form-field__required" aria-hidden="true">*</span></label><input class="tka-field" id="field-name" name="field-name" type="text" required aria-describedby="field-name-help"><p class="tka-form-field__help" id="field-name-help">As it appears on the contract. Latin and Arabic both allowed.</p></div>
+<div class="tka-form-field__root"><label class="tka-form-field__label tka-form-field__label--state_invalid" for="field-code">Reference code</label><input class="tka-field" id="field-code" name="field-code" type="text" value="TKA-2026" aria-invalid="true" aria-describedby="field-code-error"><p class="tka-form-field__error" id="field-code-error"><svg class="tka-icon tka-icon--size_sm" aria-hidden="true"><use href="#icon-circle-alert"></use></svg>Use the format TKA-2026-001.</p></div>
+<div class="tka-form-field__root"><label class="tka-form-field__label tka-form-field__label--state_disabled" for="field-locked">Locked field</label><input class="tka-field" id="field-locked" name="field-locked" type="text" value="Read only" disabled></div>
+<div class="tka-form-field__root"><label class="tka-form-field__label" for="field-track">Track</label><div class="tka-select__root"><select class="tka-select__select" id="field-track" name="field-track"><option>Design</option><option>Engineering</option><option>Operations</option></select><svg class="tka-select__icon tka-icon" aria-hidden="true"><use href="#icon-chevron-down"></use></svg></div><p class="tka-form-field__help">The chevron is the pinned icon set, not a background image.</p></div>
+</div></div>
+<ul class="notes"><li>The error is text plus an icon, not colour alone, and it is linked with <code>aria-describedby</code>.</li><li>Tab reaches each control in reading order; the select keeps native keyboard behaviour.</li></ul></section>
+
+<section class="section" id="component-choice"><div class="section-head"><span class="num">07 / Checkbox and radio</span><h2>Checkbox and radio</h2></div>
+<p class="lede">Native controls tinted with <code>accent-color</code>. The check and dot stay the platform's own glyphs: the system does not draw icons.</p>
+<div class="example"><div class="grid-2">
+<fieldset style="border:0;padding:0;margin:0"><legend class="tka-form-field__label" style="margin-block-end:.5rem">Notifications</legend>
+<div class="tka-checkbox__root"><input class="tka-checkbox__control" type="checkbox" id="chk-mail" checked><label class="tka-checkbox__label" for="chk-mail">Email</label></div>
+<div class="tka-checkbox__root"><input class="tka-checkbox__control" type="checkbox" id="chk-sms"><label class="tka-checkbox__label" for="chk-sms">SMS</label><p class="tka-checkbox__help" style="grid-column-start:2">Carrier rates may apply.</p></div>
+<div class="tka-checkbox__root"><input class="tka-checkbox__control" type="checkbox" id="chk-mixed" aria-describedby="chk-mixed-help"><label class="tka-checkbox__label" for="chk-mixed">Some channels</label><p class="tka-checkbox__help" id="chk-mixed-help">Indeterminate: partially selected group.</p></div>
+<div class="tka-checkbox__root"><input class="tka-checkbox__control" type="checkbox" id="chk-off" disabled><label class="tka-checkbox__label" for="chk-off">Disabled option</label></div>
+</fieldset>
+<fieldset style="border:0;padding:0;margin:0"><legend class="tka-form-field__label" style="margin-block-end:.5rem">Delivery</legend>
+<div class="tka-radio__root"><input class="tka-radio__control" type="radio" name="delivery" id="rad-1" checked><label class="tka-radio__label" for="rad-1">Standard</label></div>
+<div class="tka-radio__root"><input class="tka-radio__control" type="radio" name="delivery" id="rad-2"><label class="tka-radio__label" for="rad-2">Express</label></div>
+<div class="tka-radio__root"><input class="tka-radio__control" type="radio" name="delivery" id="rad-3" disabled><label class="tka-radio__label" for="rad-3">Same day (unavailable)</label></div>
+</fieldset>
+</div></div>
+<ul class="notes"><li>Space toggles a checkbox; arrow keys move within a radio group.</li><li>A group of radios sits in a <code>fieldset</code> with a <code>legend</code> that names the question.</li></ul></section>
+
+<section class="section" id="component-table"><div class="section-head"><span class="num">08 / Table</span><h2>Table</h2></div>
+<p class="lede">Density: comfortable, compact. <code>numeric</code> aligns figures and uses tabular numerals. Caption names the table; header cells carry <code>scope="col"</code>.</p>
+<div class="example"><div class="tka-table__wrapper"><table class="tka-table__table"><caption class="tka-table__caption">Open invoices, October 2026</caption><thead class="tka-table__head"><tr class="tka-table__row"><th class="tka-table__headerCell tka-table__headerCell--density_comfortable" scope="col">Invoice</th><th class="tka-table__headerCell tka-table__headerCell--density_comfortable" scope="col">Client</th><th class="tka-table__headerCell tka-table__headerCell--density_comfortable tka-table__cell--numeric_true" scope="col">Amount (EGP)</th><th class="tka-table__headerCell tka-table__headerCell--density_comfortable" scope="col">Status</th></tr></thead><tbody>
+<tr class="tka-table__row"><td class="tka-table__cell tka-table__cell--density_comfortable">TKA-2026-001</td><td class="tka-table__cell tka-table__cell--density_comfortable">Nile Logistics</td><td class="tka-table__cell tka-table__cell--density_comfortable tka-table__cell--numeric_true">48,500</td><td class="tka-table__cell tka-table__cell--density_comfortable"><span class="tka-badge__root tka-badge__root--tone_warning">Overdue</span></td></tr>
+<tr class="tka-table__row"><td class="tka-table__cell tka-table__cell--density_comfortable">TKA-2026-002</td><td class="tka-table__cell tka-table__cell--density_comfortable">Delta Studio</td><td class="tka-table__cell tka-table__cell--density_comfortable tka-table__cell--numeric_true">12,000</td><td class="tka-table__cell tka-table__cell--density_comfortable"><span class="tka-badge__root tka-badge__root--tone_success">Paid</span></td></tr>
+</tbody></table></div>
+<p style="margin:.75rem 0 0"><span class="tka-badge__root tka-badge__root--tone_neutral tka-badge__root--size_sm">compact density</span> is used inside dense panels, not on the main list.</p></div>
+<ul class="notes"><li>The wrapper scrolls horizontally instead of breaking the page at 390px.</li><li>Row hover is a surface change, not a shadow.</li></ul></section>
+
+<section class="section" id="component-alert"><div class="section-head"><span class="num">09 / Alert and badge</span><h2>Alert and badge</h2></div>
+<p class="lede">Alerts carry a state the page is in, with an icon and a title. Badges are short labels; they never carry the only copy of an error.</p>
+<div class="example"><div class="stack">
+<div class="tka-alert__root" role="status"><svg class="tka-alert__icon tka-icon" aria-hidden="true"><use href="#icon-info"></use></svg><div class="tka-alert__content"><p class="tka-alert__title">Scheduled maintenance</p><p class="tka-alert__description">The dashboard is read-only on Friday 22:00-23:00.</p></div></div>
+<div class="tka-alert__root tka-alert__root--tone_success" role="status"><svg class="tka-alert__icon tka-icon" aria-hidden="true"><use href="#icon-circle-check"></use></svg><div class="tka-alert__content"><p class="tka-alert__title">Published</p><p class="tka-alert__description">Version 0.2.0 is live.</p></div></div>
+<div class="tka-alert__root tka-alert__root--tone_warning" role="status"><svg class="tka-alert__icon tka-icon" aria-hidden="true"><use href="#icon-triangle-alert"></use></svg><div class="tka-alert__content"><p class="tka-alert__title">Two fields need review</p><p class="tka-alert__description">The Arabic copy is longer than the space allows.</p></div></div>
+<div class="tka-alert__root tka-alert__root--tone_danger" role="alert"><svg class="tka-alert__icon tka-icon" aria-hidden="true"><use href="#icon-circle-alert"></use></svg><div class="tka-alert__content"><p class="tka-alert__title">Upload failed</p><p class="tka-alert__description">The file is larger than 10 MB. Choose a smaller file.</p></div></div>
+<div class="row"><span class="tka-badge__root tka-badge__root--tone_neutral">Draft</span><span class="tka-badge__root tka-badge__root--tone_brand">New</span><span class="tka-badge__root tka-badge__root--tone_success">Active</span><span class="tka-badge__root tka-badge__root--tone_warning">Review</span><span class="tka-badge__root tka-badge__root--tone_danger">Blocked</span></div>
+</div></div>
+<ul class="notes"><li><code>role="status"</code> for information, <code>role="alert"</code> only for something that interrupts.</li><li>Every tone is text plus icon; removing colour leaves the meaning intact.</li></ul></section>
+
+<section class="section" id="component-tabs"><div class="section-head"><span class="num">10 / Tabs</span><h2>Tabs</h2></div>
+<p class="lede">Orientation: horizontal, vertical. Arrow keys move between tabs, Home and End jump to the ends, only the selected tab is in the tab order.</p>
+<div class="example"><div class="tka-tabs__root" data-tabs><div class="tka-tabs__list" role="tablist" aria-label="Project settings"><button class="tka-tabs__tab" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1" tabindex="0" type="button">General</button><button class="tka-tabs__tab" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" tabindex="-1" type="button">Members</button><button class="tka-tabs__tab" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" tabindex="-1" type="button">Billing</button></div>
+<div class="tka-tabs__panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0"><p style="margin:0">Name, description and default language for the project.</p></div>
+<div class="tka-tabs__panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" hidden><p style="margin:0">People with access, and their role.</p></div>
+<div class="tka-tabs__panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0" hidden><p style="margin:0">Plan, invoices and payment method.</p></div></div></div>
+<ul class="notes"><li>Selected state is colour plus a 3px edge, and <code>aria-selected</code> carries it for assistive technology.</li><li>Each panel is focusable so keyboard users can read it without tabbing through its contents.</li></ul></section>
+
+<section class="section" id="component-menu"><div class="section-head"><span class="num">11 / Menu</span><h2>Menu</h2></div>
+<p class="lede">A short list of actions behind a trigger. ArrowDown opens and focuses the first item, ArrowUp/Down cycle, Escape closes and returns focus to the trigger.</p>
+<div class="example"><div class="tka-menu__root" data-menu><button class="tka-button tka-button--variant_secondary tka-button--size_md" type="button" id="menu-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-list">Project actions<svg class="tka-icon tka-icon--size_sm" aria-hidden="true"><use href="#icon-chevron-down"></use></svg></button>
+<ul class="tka-menu__list" id="menu-list" role="menu" aria-labelledby="menu-trigger" hidden>
+<li role="none"><button class="tka-menu__item" role="menuitem" type="button">Rename</button></li>
+<li role="none"><button class="tka-menu__item" role="menuitem" type="button">Duplicate</button></li>
+<li role="none"><button class="tka-menu__item" role="menuitem" type="button">Export as PDF</button></li>
+<li role="none"><hr class="tka-menu__separator"></li>
+<li role="none"><button class="tka-menu__item" role="menuitem" type="button" disabled>Archive (no permission)</button></li>
+</ul></div></div>
+<ul class="notes"><li>The trigger owns <code>aria-haspopup</code>, <code>aria-expanded</code> and <code>aria-controls</code>.</li><li>A disabled item stays visible and is skipped by the arrow keys.</li></ul></section>
+
+<section class="section" id="component-dialog"><div class="section-head"><span class="num">12 / Dialog</span><h2>Dialog</h2></div>
+<p class="lede">Sizes: sm, md, lg. Built on native <code>&lt;dialog&gt;</code>: <code>showModal()</code> supplies the focus trap, Escape close and inert background; focus returns to the trigger on close.</p>
+<div class="example"><button class="tka-button tka-button--variant_primary tka-button--size_md" type="button" data-dialog-open="dialog-demo">Open dialog</button>
+<dialog class="tka-dialog__panel" id="dialog-demo" aria-labelledby="dialog-title"><div class="tka-dialog__header"><h3 class="tka-dialog__title" id="dialog-title">Archive this project?</h3><button class="tka-dialog__close" type="button" data-dialog-close aria-label="Close dialog"><svg class="tka-icon" aria-hidden="true"><use href="#icon-x"></use></svg></button></div><div class="tka-dialog__body"><p style="margin:0">Archived projects are read-only. You can restore one for 30 days.</p></div><div class="tka-dialog__footer"><button class="tka-button tka-button--variant_secondary tka-button--size_md" type="button" data-dialog-close>Cancel</button><button class="tka-button tka-button--variant_danger tka-button--size_md" type="button">Archive</button></div></dialog></div>
+<ul class="notes"><li>Focus enters the dialog at its first control and is contained while it is open.</li><li>Escape and the close button both dismiss; focus returns to the trigger.</li></ul></section>
+
+<section class="section" id="component-tooltip"><div class="section-head"><span class="num">13 / Tooltip</span><h2>Tooltip</h2></div>
+<p class="lede">Placement: top, bottom, inline-start, inline-end. Appears on focus as well as hover, dismisses on Escape, and never holds information needed to finish the task.</p>
+<div class="example"><div class="row">
+<span class="tooltip-wrap"><button class="tka-button tka-button--variant_secondary tka-button--size_sm" type="button" aria-describedby="tip-1" data-tooltip>Duplicate</button><span class="tka-tooltip__bubble" role="tooltip" id="tip-1" hidden>Copies the project and its settings.</span></span>
+<span class="tooltip-wrap"><button class="tka-button tka-button--variant_secondary tka-button--size_sm" type="button" aria-describedby="tip-2" data-tooltip>Archive</button><span class="tka-tooltip__bubble tka-tooltip__bubble--placement_bottom" role="tooltip" id="tip-2" hidden>Hidden from the list, restorable for 30 days.</span></span>
+</div></div>
+<ul class="notes"><li><code>aria-describedby</code> links the bubble, so screen readers announce it on focus.</li><li>The bubble is not a focus target and does not trap the pointer.</li></ul></section>
+
+<section class="section" id="component-icon"><div class="section-head"><span class="num">14 / Icons</span><h2>Icon set</h2></div>
+<p class="lede">The approved set is <strong>Lucide</strong>, pinned as <code>lucide-static</code> (ISC). Icons are inlined at build time from the package; nothing is hand-drawn and no second set is mixed in.</p>
+<div class="example"><div class="row">
+<svg class="tka-icon tka-icon--size_sm" aria-hidden="true"><use href="#icon-search"></use></svg>
+<svg class="tka-icon" aria-hidden="true"><use href="#icon-download"></use></svg>
+<svg class="tka-icon tka-icon--size_lg" aria-hidden="true"><use href="#icon-circle-check"></use></svg>
+<button class="tka-button tka-button--variant_quiet tka-button--size_md" type="button" aria-label="Search"><svg class="tka-icon" aria-hidden="true"><use href="#icon-search"></use></svg></button>
+</div></div>
+<ul class="notes"><li>Sizes: sm 16px, md 20px, lg 24px; colour is <code>currentColor</code>.</li><li>A decorative icon is <code>aria-hidden</code>; an icon-only control carries <code>aria-label</code>.</li></ul></section>
+
+<section class="section" id="direction"><div class="section-head"><span class="num">15 / Direction</span><h2>RTL and LTR are explicit</h2></div>
+<div class="directions"><div class="direction" dir="rtl" lang="ar"><h3>العربية — RTL</h3><p style="margin:0">نص عربي مع API وTKA-2026 للحفاظ على ترتيب القراءة. أرقام: ١٢٣٤٥.</p></div><div class="direction" dir="ltr" lang="en"><h3>English — LTR</h3><p style="margin:0">Mixed content stays readable: العربية, API, TKA-2026, and code.</p></div></div>
+<p class="lede" style="margin-block-start:1rem">Switch the page direction above: layout, icons that imply direction and component edges flip, while numbers and Latin fragments keep their reading order.</p></section>
+
+<section class="section" id="gates"><div class="section-head"><span class="num">16 / Gates</span><h2>What is checked, and by what</h2></div>
+<div class="grid-2"><div><h3>Static</h3><ul class="notes"><li>Token-only values: <code>strictTokens</code>, proven by a <code>tsc</code> fixture that must fail.</li><li>Token artifact: <code>tokens.json</code> and <code>tokens.css</code> regenerated and diffed.</li><li>Anti-slop scanner over every code root, including this page.</li><li>Brand anchors, contrast pairs and boundary contrast computed from tokens.</li></ul></div>
+<div><h3>Browser</h3><ul class="notes"><li>axe (WCAG 2.2 A/AA) on the built page in four states: light and dark, LTR and RTL.</li><li>Playwright screenshots at 390px and 1440px in both directions, plus a focus state.</li><li>Keyboard paths asserted: dialog trap and restore, tab arrows, menu arrows and Escape, tooltip on focus.</li></ul></div></div></section>
 </main>
-<footer><div class="shell"><strong>TKA Egypt</strong> · <span data-en="Design system reference" data-ar="مرجع نظام التصميم">Design system reference</span> · Panda CSS · <a href="https://github.com/SE-Emam/TKA-Egypt-System-Design">Source repository</a></div></footer>
+<footer><div class="shell"><strong>TKA Egypt</strong> · <span data-en="Design system reference" data-ar="مرجع نظام التصميم">Design system reference</span> · tokens from <code>tokens.json</code> · <a class="tka-link" href="https://github.com/SE-Emam/TKA-Egypt-System-Design">Source repository</a></div></footer>
 <script>
-const root=document.documentElement, direction=document.getElementById("direction"), theme=document.getElementById("theme");
-function setLanguage(lang){root.lang=lang;root.dir=lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-en][data-ar]").forEach(n=>n.textContent=n.dataset[lang]);direction.textContent=lang==="ar"?"Switch to English LTR":"Switch to Arabic RTL";direction.setAttribute("aria-pressed",String(lang==="ar"));theme.textContent=root.dataset.theme==="dark"?(lang==="ar"?"استخدم المظهر الفاتح":"Use light mode"):(lang==="ar"?"استخدم المظهر الداكن":"Use dark mode")}
-direction.addEventListener("click",()=>setLanguage(root.lang==="en"?"ar":"en"));
-theme.addEventListener("click",()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";theme.setAttribute("aria-pressed",String(root.dataset.theme==="dark"));setLanguage(root.lang)});
+const root = document.documentElement;
+const direction = document.getElementById("direction");
+const theme = document.getElementById("theme");
+
+function setLanguage(lang) {
+  root.lang = lang;
+  root.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-en][data-ar]").forEach((node) => { node.textContent = node.dataset[lang]; });
+  direction.textContent = lang === "ar" ? "Switch to English LTR" : "Switch to Arabic RTL";
+  direction.setAttribute("aria-pressed", String(lang === "ar"));
+  theme.textContent = root.dataset.theme === "dark" ? (lang === "ar" ? "استخدم المظهر الفاتح" : "Use light mode") : (lang === "ar" ? "استخدم المظهر الداكن" : "Use dark mode");
+}
+direction.addEventListener("click", () => setLanguage(root.lang === "en" ? "ar" : "en"));
+theme.addEventListener("click", () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  theme.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
+  setLanguage(root.lang);
+});
 setLanguage("en");
+
+// Indeterminate checkbox: a real state, not a third checkbox.
+const mixed = document.getElementById("chk-mixed");
+if (mixed) mixed.indeterminate = true;
+
+// Tabs: roving tabindex, arrow keys, Home/End.
+document.querySelectorAll("[data-tabs]").forEach((group) => {
+  const tabs = [...group.querySelectorAll('[role="tab"]')];
+  const select = (index, focus) => {
+    tabs.forEach((tab, i) => {
+      const selected = i === index;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      const panel = document.getElementById(tab.getAttribute("aria-controls"));
+      if (panel) panel.hidden = !selected;
+    });
+    if (focus) tabs[index].focus();
+  };
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => select(index, false));
+    tab.addEventListener("keydown", (event) => {
+      const rtl = root.dir === "rtl";
+      const next = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 }[event.key];
+      if (next) { event.preventDefault(); select((index + next + tabs.length) % tabs.length, true); }
+      else if (event.key === "Home") { event.preventDefault(); select(0, true); }
+      else if (event.key === "End") { event.preventDefault(); select(tabs.length - 1, true); }
+    });
+  });
+});
+
+// Menu: ArrowDown opens on the first item, arrows cycle, Escape closes and restores focus.
+document.querySelectorAll("[data-menu]").forEach((group) => {
+  const trigger = group.querySelector('[aria-haspopup="menu"]');
+  const list = group.querySelector('[role="menu"]');
+  const items = () => [...list.querySelectorAll('[role="menuitem"]:not([disabled])')];
+  const close = (restore) => { list.hidden = true; trigger.setAttribute("aria-expanded", "false"); if (restore) trigger.focus(); };
+  const open = (focusIndex) => {
+    list.hidden = false;
+    trigger.setAttribute("aria-expanded", "true");
+    const available = items();
+    if (focusIndex !== undefined && available.length) available[(focusIndex + available.length) % available.length].focus();
+  };
+  trigger.addEventListener("click", () => (list.hidden ? open() : close(false)));
+  trigger.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") { event.preventDefault(); open(0); }
+    if (event.key === "ArrowUp") { event.preventDefault(); open(-1); }
+    if (event.key === "Escape") close(false);
+  });
+  list.addEventListener("keydown", (event) => {
+    const available = items();
+    const index = available.indexOf(document.activeElement);
+    if (event.key === "ArrowDown") { event.preventDefault(); available[(index + 1) % available.length].focus(); }
+    else if (event.key === "ArrowUp") { event.preventDefault(); available[(index - 1 + available.length) % available.length].focus(); }
+    else if (event.key === "Home") { event.preventDefault(); available[0].focus(); }
+    else if (event.key === "End") { event.preventDefault(); available[available.length - 1].focus(); }
+    else if (event.key === "Escape") { event.preventDefault(); close(true); }
+    else if (event.key === "Tab") close(false);
+  });
+  document.addEventListener("click", (event) => { if (!group.contains(event.target) && !list.hidden) close(false); });
+});
+
+// Dialog: native showModal/close, focus restoration to the trigger.
+document.querySelectorAll("[data-dialog-open]").forEach((opener) => {
+  const dialog = document.getElementById(opener.getAttribute("data-dialog-open"));
+  opener.addEventListener("click", () => { if (dialog && dialog.showModal) dialog.showModal(); });
+  dialog?.querySelectorAll("[data-dialog-close]").forEach((closer) => closer.addEventListener("click", () => dialog.close()));
+  dialog?.addEventListener("close", () => opener.focus());
+});
+
+// Tooltip: shown on hover and focus, dismissed with Escape.
+document.querySelectorAll("[data-tooltip]").forEach((trigger) => {
+  const bubble = document.getElementById(trigger.getAttribute("aria-describedby"));
+  const show = () => { if (bubble) bubble.hidden = false; };
+  const hide = () => { if (bubble) bubble.hidden = true; };
+  trigger.addEventListener("mouseenter", show);
+  trigger.addEventListener("mouseleave", hide);
+  trigger.addEventListener("focus", show);
+  trigger.addEventListener("blur", hide);
+  trigger.addEventListener("keydown", (event) => { if (event.key === "Escape") hide(); });
+});
 </script>
 </body></html>

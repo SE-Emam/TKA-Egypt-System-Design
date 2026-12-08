@@ -5,10 +5,17 @@
     "moduleResolution": "NodeNext",
     "strict": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "skipLibCheck": true,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["panda.config.ts", "src/**/*.ts"],
-  "exclude": ["node_modules", "styled-system"]
+  "include": [
+    "panda.config.ts",
+    "src/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "styled-system"
+  ]
 }

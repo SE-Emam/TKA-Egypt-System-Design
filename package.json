@@ -3,6 +3,9 @@
   "version": "0.2.0",
   "description": "Brand-governed TKA Egypt design tokens, document exporters, recipes, and quality gates.",
   "license": "Apache-2.0",
+  "workspaces": [
+    "documents/office"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/SE-Emam/TKA-Egypt-System-Design.git"
@@ -15,7 +18,15 @@
       "default": "./panda.config.ts"
     },
     "./documents": "./documents/src/renderers.mjs",
+    "./documents/blocks": "./documents/src/blocks.mjs",
+    "./documents/inline": "./documents/src/inline.mjs",
+    "./documents/images": "./documents/src/images.mjs",
+    "./documents/metrics": "./documents/src/metrics.mjs",
     "./mcp": "./mcp/tka-design-system-server.mjs",
+    "./tokens.css": "./tokens.css",
+    "./tokens.json": "./tokens.json",
+    "./fonts/fonts.css": "./fonts/fonts.css",
+    "./fonts/*": "./fonts/*",
     "./package.json": "./package.json"
   },
   "files": [
@@ -30,13 +41,16 @@
     "snapshots",
     "AGENTS.md",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "tokens.json",
+    "tokens.css",
+    "fonts"
   ],
   "engines": {
     "node": ">=22.18.0"
   },
   "scripts": {
-    "check:system": "node --test tests/*.test.mjs && node scripts/check-design-system.mjs && node scripts/check-document-system.mjs",
+    "check:system": "node --test tests/*.test.mjs && node scripts/check-design-system.mjs && node scripts/check-document-system.mjs && node scripts/check-docs-consistency.mjs",
     "check:documents": "node --test tests/document-system.test.mjs && node scripts/check-document-system.mjs",
     "docs:render": "node scripts/render-document.mjs",
     "docs:fixtures": "node scripts/generate-document-fixtures.mjs",
@@ -45,21 +59,36 @@
     "panda:codegen": "panda codegen",
     "css:check": "node scripts/check-css-snapshot.mjs",
     "css:update": "node scripts/check-css-snapshot.mjs --update",
-    "check": "npm run check:system && npm run typecheck && npm run panda:codegen && npm run css:check && npm run showcase:build",
+    "check": "npm run panda:codegen && npm run tokens:check && npm run metrics:check && npm run showcase:build && npm run example:build && npm run check:system && npm run typecheck && npm run check:strictness && npm run css:check && npm run a11y:check && npm run visual:check",
     "showcase:build": "node scripts/build-showcase.mjs",
-    "mcp:tka": "node mcp/tka-design-system-server.mjs"
-  },
-  "dependencies": {
-    "ajv": "8.20.0",
-    "docx": "9.14.0",
-    "jszip": "3.10.1",
-    "pptxgenjs": "4.0.1"
+    "mcp:tka": "node mcp/tka-design-system-server.mjs",
+    "tokens:build": "node scripts/build-tokens.mjs",
+    "tokens:check": "node scripts/check-tokens.mjs",
+    "a11y:check": "node scripts/check-a11y.mjs",
+    "visual:check": "node scripts/check-visual.mjs",
+    "visual:update": "node scripts/check-visual.mjs --update",
+    "check:strictness": "node scripts/check-token-strictness.mjs",
+    "example:build": "node examples/minimal-app/build.mjs",
+    "metrics:build": "node scripts/build-text-metrics.mjs",
+    "metrics:check": "node scripts/check-text-metrics.mjs",
+    "check:docs": "node scripts/check-docs-consistency.mjs"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
     "@pandacss/dev": "1.12.1",
+    "docx": "9.14.0",
+    "jszip": "3.10.1",
+    "lucide-static": "^0.544.0",
+    "pixelmatch": "^7.1.0",
+    "playwright": "^1.55.1",
+    "pngjs": "^7.0.0",
+    "pptxgenjs": "4.0.1",
     "typescript": "5.9.3"
   },
   "peerDependencies": {
     "@pandacss/dev": "^1.12.1"
+  },
+  "dependencies": {
+    "ajv": "8.20.0"
   }
 }

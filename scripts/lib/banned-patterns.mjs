@@ -4,9 +4,9 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 
 // Directories that hold real code in this repository (there is no src/).
-export const SCAN_ROOTS = ["showcase", "documents/src", "documents/profiles", "documents/schemas", "skills", "mcp", "scripts", "tests"];
+export const SCAN_ROOTS = ["src", "showcase", "documents/src", "documents/office", "documents/profiles", "documents/schemas", "examples", "skills", "mcp", "scripts", "tests"];
 export const EXTENSIONS = [".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".css", ".html", ".json"];
-export const SKIP_DIRS = new Set(["node_modules", "styled-system", "site", ".test-artifacts"]);
+export const SKIP_DIRS = new Set(["node_modules", "styled-system", "site", "dist", ".test-artifacts"]);
 // Files that declare the patterns themselves.
 export const SKIP_FILES = new Set(["scripts/lib/banned-patterns.mjs"]);
 // The only raw hex literals allowed in code: the two documented brand anchors.
@@ -23,6 +23,9 @@ export const BANNED = [
   ["text gradient", /background-clip\s*:\s*text|-webkit-background-clip\s*:\s*text/i],
   ["raw hex color", /#[\da-f]{8}\b|#[\da-f]{6}\b|#[\da-f]{3,4}\b/gi],
   ["fake placeholder copy", /lorem ipsum|your company here|insert testimonial/i],
+  // The AI card tell: a decorative stripe down one side of a card, panel or alert.
+  // State indicators on a control's trailing edge are not this pattern.
+  ["side accent border on a card", /border-inline-start(?:-width|-style|-color)?\s*:|borderInlineStart(?:Width|Style|Color)?\s*:|border-left\s*:/i],
 ];
 
 function walk(root, dir, found) {

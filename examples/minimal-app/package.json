@@ -1,0 +1,9 @@
+{
+  "name": "tka-minimal-app-example",
+  "private": true,
+  "type": "module",
+  "description": "Minimal product app that consumes @tka-egypt/design-system: the preset, two recipes, and the theme switch.",
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}

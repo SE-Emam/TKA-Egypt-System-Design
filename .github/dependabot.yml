@@ -1,0 +1,29 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    versioning-strategy: increase
+    groups:
+      dev-tooling:
+        patterns:
+          - "playwright*"
+          - "@axe-core/*"
+          - "pixelmatch"
+          - "pngjs"
+      panda:
+        patterns:
+          - "@pandacss/*"
+  - package-ecosystem: npm
+    directory: "/documents/office"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly

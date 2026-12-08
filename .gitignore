@@ -6,3 +6,5 @@ coverage/
 .DS_Store
 .test-artifacts/
 site/
+examples/minimal-app/dist/
+examples/minimal-app/styled-system/

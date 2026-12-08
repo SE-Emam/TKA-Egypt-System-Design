@@ -1,5 +1,7 @@
 # Brand and visual language
 
+<!-- canonical: brand -->
+
 ## Brand hierarchy
 
 TKA Egypt identity is the invariant. Panda CSS is the implementation tool, not the visual direction.
@@ -20,7 +22,8 @@ Use strong alignment, deliberate spacing, clear type hierarchy, readable measure
 
 ### Calm enterprise structure
 
-Use borders and whitespace to define sections. Cards are appropriate for independently actionable or semantically grouped items—not as a wrapper around every paragraph, feature, statistic, or page section. Shadows are reserved for genuine elevation such as menus and dialogs, and must use an approved token.
+Use borders and whitespace to define sections. Cards are appropriate for independently actionable or semantically grouped items—not as a wrapper around every paragraph, feature, statistic, or page section. Shadows are reserved for genuine elevation such as menus and dialogs, and must use an approved token:
+`shadows.raised` (menus, tooltips) or `shadows.overlay` (dialogs). There is no other shadow value.
 
 ### Editorial typography
 
@@ -61,6 +64,14 @@ Arabic is a first-class direction, not a mirrored afterthought. Use CSS logical 
 Use `control`, `surface`, and `dialog` radius tokens according to function. Do not round every element to a pill. A full pill radius is only allowed for a domain-justified control such as a compact filter chip, with that reason documented in the component's decision record.
 
 Default to a visible border and clear surface relationship. Do not apply a universal shadow to cards or buttons.
+
+## Motion, layering and breakpoints
+
+Motion has four durations and no others: `instant` (0ms, the reduced-motion replacement), `fast`
+(120ms, hover and focus), `normal` (200ms, small surface changes) and `slow` (320ms, overlays).
+Layering uses the `zIndex` tokens (`sticky`, `dropdown`, `overlay`, `dialog`, `toast`, `tooltip`)
+so a tooltip inside a dialog stays readable. Layout switches at `sm` 480px, `md` 768px, `lg` 1024px
+and `xl` 1280px. All four scales are tokens; an off-scale value fails to compile.
 
 ## Decision rule
 

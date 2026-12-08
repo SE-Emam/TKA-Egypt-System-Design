@@ -11,7 +11,8 @@ test("the scanner covers real directories that exist in this repository", () => 
   const result = scanRepository(repo);
   assert.ok(result.scanned >= 10, `scanned ${result.scanned} files`);
   assert.deepEqual(result.failures, []);
-  assert.ok(!SCAN_ROOTS.some((root) => root.startsWith("src")), "the repo has no src/; do not scan it");
+  // The component recipes live in src/recipes, so the scanner has to cover src/ as well.
+  assert.ok(SCAN_ROOTS.includes("src"), "the scanner must cover src/, where the recipes live");
 });
 
 function fixtureRepo(file, content) {
@@ -32,6 +33,7 @@ const cases = [
   ["blur", "showcase/page.css", "a{backdrop-" + "filter:" + "blur" + "(4px)}"],
   ["raw hex", "showcase/page.html", "<p style=\"color:" + "#" + "ff00ff\">x</p>"],
   ["placeholder copy", "mcp/copy.mjs", "export const t = \"" + "Lorem " + "ipsum\";"],
+  ["card side accent bar", "showcase/card.css", ".card{" + "border-" + "inline-start" + ":3px solid red}"],
 ];
 for (const [label, file, content] of cases) {
   test(`gate fails on a banned ${label} in real code`, () => {

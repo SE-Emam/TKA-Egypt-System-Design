@@ -30,6 +30,9 @@ The brand colors are not interchangeable: blue carries primary actions and links
 5. [Agent instructions](AGENTS.md)
 6. [Portable TKA Design System Agent Skill](skills/tka-design-system/README.md) — reusable workflow for Arabic/English social creatives, presentations, and product design with repository-grounded brand rules.
 7. [TKA Design System MCP Server](docs/mcp-server.md) — local read-only MCP tools for canonical rules, reference documents, and real image-asset discovery.
+8. [Integration guide](docs/integration-guide.md) — install the package, compose the preset, use recipes, switch theme.
+9. [Components](docs/components.md) — the contract for every component.
+10. [Versioning and releases](docs/versioning.md) · [CHANGELOG](CHANGELOG.md) · [decision records](docs/decisions/README.md) · [contributing](CONTRIBUTING.md)
 
 ## Local checks
 
@@ -57,7 +60,9 @@ After the owner creates a release tag (for example `v0.2.0`, matching `package.j
 npm install --save-dev github:SE-Emam/TKA-Egypt-System-Design#v0.2.0
 ```
 
-`@pandacss/dev` is a peer dependency (`^1.12.1`); install it in the consuming product. The package exposes `@tka-egypt/design-system/panda.config` (the token and recipe config, shipped as TypeScript source), `@tka-egypt/design-system/documents` (the document renderers), and `@tka-egypt/design-system/mcp` (the MCP server). A registry publish would need an npm account and scope owned by the brand owner and is not done here.
+`@pandacss/dev` is a peer dependency (`^1.12.1`); install it in the consuming product. The Office
+exporters (DOCX, PDF, PPTX) are the separate `@tka-egypt/design-system-office` package under
+`documents/office/`; the core package does not depend on `docx`, `pptxgenjs` or `jszip`. The package exposes `@tka-egypt/design-system/panda.config` (the token and recipe config, shipped as TypeScript source), `@tka-egypt/design-system/documents` (the document renderers), and `@tka-egypt/design-system/mcp` (the MCP server). A registry publish would need an npm account and scope owned by the brand owner and is not done here.
 
 ## License
 
@@ -69,7 +74,23 @@ Changes to brand colors, semantic meanings, component recipes, exceptions, or ac
 
 ## Status
 
-This repository holds the baseline TKA Egypt design-system contract: brand and semantic tokens and two Panda CSS recipes (`button`, `field`) in `panda.config.ts`, the governing docs, a profile-governed document renderer, a portable agent skill, a read-only MCP server, and the quality-gate tests and CI workflows. No separate TKA product site has integrated it yet.
+This repository holds the TKA Egypt design-system contract in its current state:
+
+- brand and semantic tokens, the narrowed token scales and `strictTokens` in `panda.config.ts`;
+- fifteen component recipes (button, link, form field, select, checkbox, radio, table, dialog,
+  alert, badge, tabs, menu, tooltip, icon), documented in [docs/components.md](docs/components.md);
+- the generated token artifact (`tokens.json`, `tokens.css`) that the showcase, the document
+  renderers and the MCP server read instead of parsing the config;
+- self-hosted Readex Pro, El Messiri and Amiri with their OFL texts and metric-matched fallbacks;
+- automated accessibility, keyboard, target-size, token-strictness and visual gates in
+  `npm run check`;
+- a profile-governed document system for Markdown, HTML, DOCX, PDF and PPTX, with the Office
+  exporters in the separate `@tka-egypt/design-system-office` package;
+- a [minimal example app](examples/minimal-app/README.md) that consumes the package, a
+  [portable agent skill](skills/tka-design-system/README.md), and a read-only MCP server.
+
+Version 0.2.0, no release tag yet. No separate TKA product site has integrated it; the example app
+is the integration proof, not a product.
 
 The repository ships no logo. Logo files come only from the brand owner and must not be created, derived, recolored, or rebuilt from this repository's tokens or text. The showcase is not hosted anywhere; build it locally as described above.
 

@@ -1,5 +1,7 @@
 # Anti-AI-Slop standard
 
+<!-- canonical: anti-ai-slop -->
+
 This document is a binding quality gate, not a mood board. “Looks modern” is not sufficient evidence for a design decision.
 
 ## Prohibited by default
@@ -9,6 +11,12 @@ This document is a binding quality gate, not a mood board. “Looks modern” is
 - A hero made enormous only to create whitespace; headline/subheadline/button layouts without a validated user purpose.
 - Repeated three-card feature grids, card-on-card nesting, excessive pill controls, universal rounded corners, and shadows used as decoration.
 - Decorative charts, fake KPI numbers, fabricated customer logos, invented reviews, fake activity, lorem ipsum, or visual content that suggests evidence that does not exist.
+- A decorative accent bar down one side of a card, panel, alert or section (a coloured
+  `border-inline-start`, `border-left`, or the same effect with a pseudo-element). This is the
+  single most recognisable AI-generated card tell: a stripe of brand colour on the leading edge
+  that carries no meaning. A card is defined by its surface, its full border, and its spacing.
+  Meaningful state indicators (a selected tab's edge, a progress fill) are allowed only where the
+  state is real and documented; decoration is not.
 - Emoji used as interface icons; random icon styles or mixed icon libraries; icon-only actions without accessible names.
 - Gratuitous entrance animation, parallax, hover lift, shimmer, autoplay, and motion that ignores reduced-motion preferences.
 - Raw color literals, arbitrary typography, one-off spacing, arbitrary radii, or ad-hoc shadow values in product components.
@@ -37,6 +45,7 @@ A code review must request changes if any answer below is “yes” without an e
 - Does it add content or metrics not supplied by a trustworthy source?
 - Does it bypass the established tokens or recipes?
 - Does it introduce a new library, font, or visual system without approval?
+- Does any card, panel, alert or section carry a decorative bar down one side?
 - Is the layout directionally incorrect or awkward in Arabic?
 - Does animation add no meaningful information?
 - Is keyboard or focus behavior missing?

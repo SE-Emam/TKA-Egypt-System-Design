@@ -1,0 +1,62 @@
+{
+  "note": "Machine-readable record of the self-hosted product fonts. Consumed by the showcase build and the HTML exporter so both load the same files, weights and metric-matched fallbacks. Values in fallback.* are computed from the font's own hhea/OS-2 metrics against the fallback face's metrics; see fonts/README.md for the formula.",
+  "families": [
+    {
+      "token": "body",
+      "family": "Readex Pro",
+      "files": [{ "path": "readex-pro/ReadexPro.woff2", "weight": "200 700", "style": "normal" }],
+      "licence": "readex-pro/OFL.txt",
+      "licenceName": "SIL Open Font License 1.1",
+      "source": "https://github.com/google/fonts/tree/main/ofl/readexpro",
+      "version": "1.205",
+      "note": "Variable font instanced to the wght axis only (HEXP=100) so the expansion axis cannot be used to fake weight.",
+      "fallback": {
+        "family": "Readex Pro Fallback",
+        "local": "Arial",
+        "sizeAdjust": "99.01%",
+        "ascentOverride": "101.00%",
+        "descentOverride": "25.25%",
+        "lineGapOverride": "0%"
+      }
+    },
+    {
+      "token": "display",
+      "family": "El Messiri",
+      "files": [{ "path": "el-messiri/ElMessiri.woff2", "weight": "400 700", "style": "normal" }],
+      "licence": "el-messiri/OFL.txt",
+      "licenceName": "SIL Open Font License 1.1",
+      "source": "https://github.com/google/fonts/tree/main/ofl/elmessiri",
+      "version": "2.020",
+      "note": "Display headings only.",
+      "fallback": {
+        "family": "El Messiri Fallback",
+        "local": "Arial",
+        "sizeAdjust": "158.88%",
+        "ascentOverride": "64.14%",
+        "descentOverride": "34.24%",
+        "lineGapOverride": "0%"
+      }
+    },
+    {
+      "token": "quote",
+      "family": "Amiri",
+      "files": [
+        { "path": "amiri/Amiri-Regular.woff2", "weight": "400", "style": "normal" },
+        { "path": "amiri/Amiri-Bold.woff2", "weight": "700", "style": "normal" }
+      ],
+      "licence": "amiri/OFL.txt",
+      "licenceName": "SIL Open Font License 1.1",
+      "source": "https://github.com/google/fonts/tree/main/ofl/amiri",
+      "version": "1.002",
+      "note": "Quotations only. Lazy: never in the critical bundle, never in the HTML export unless a document uses the quote family.",
+      "fallback": {
+        "family": "Amiri Fallback",
+        "local": "Times New Roman",
+        "sizeAdjust": "198.90%",
+        "ascentOverride": "56.51%",
+        "descentOverride": "31.87%",
+        "lineGapOverride": "0%"
+      }
+    }
+  ]
+}

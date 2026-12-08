@@ -4,31 +4,31 @@ What user or engineering problem does this change solve?
 
 ## Design-system impact
 
-- [ ] No brand-anchor change
-- [ ] Token/recipe change explained
-- [ ] Any exception to Anti-AI-Slop is named and justified
-- [ ] No new visual or styling dependency without review
+- [ ] No brand-anchor change (canonical: [brand and visual language](../docs/brand-and-visual-language.md))
+- [ ] Token/recipe change explained, or none
+- [ ] Any exception to Anti-AI-Slop is named and justified (canonical: [anti-AI-slop](../docs/anti-ai-slop.md))
+- [ ] No new visual or styling dependency without review; new dependencies are listed with licence
 
 ## Verification
 
-- [ ] `npm run check`
-- [ ] Keyboard and visible focus checked
-- [ ] Arabic RTL checked
-- [ ] English LTR checked
-- [ ] Narrow and wide responsive states checked
-- [ ] Contrast and reduced motion checked where relevant
+Run the canonical release checklist in
+[accessibility and quality gates](../docs/accessibility-and-quality-gates.md) and paste the result
+here. Do not restate the checklist in this template: it changes in one place only.
 
+| Gate | Result (PASS / PARTIAL / BLOCKED) | Evidence |
+| --- | --- | --- |
+| `npm run check` | | |
+| `npm run check:documents` (when documents are touched) | | |
+| Keyboard, focus, RTL/LTR, narrow and wide viewports | | |
+| Contrast, target size, reduced motion | | |
 
 ## Document-system impact (when applicable)
 
-- [ ] Content and project profile validate against the committed JSON Schemas
-- [ ] `npm run check:documents` passes
-- [ ] Real artifacts for all affected formats were generated and structurally checked
-- [ ] `npm run docs:visual-check -- .test-artifacts/documents` passes where system render tools are available
-- [ ] Arabic RTL, mixed Arabic/Latin strings, English LTR, tables, and long content are covered
-- [ ] CI preview images were inspected, or human visual review is explicitly marked PARTIAL
-- [ ] PDF font licensing and Arabic glyph coverage have been reviewed when relevant
+Follow [document-system](../docs/document-system.md). In short: the content and profile validate
+against the committed schemas, real artifacts exist for every affected format, the render and
+extraction checks pass, and preview images were inspected or visual review is marked PARTIAL.
 
 ## Evidence and limitations
 
-Link screenshots, recordings, test output, or measurements that actually exist. State what was not tested; do not claim unverified checks passed.
+Link screenshots, recordings, test output, or measurements that actually exist. State what was not
+tested; do not claim unverified checks passed.
