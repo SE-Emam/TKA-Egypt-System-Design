@@ -1,10 +1,18 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { SCAN_ROOTS, scanRepository } from "./lib/banned-patterns.mjs";
 
 const root = process.cwd();
 const configPath = join(root, "panda.config.ts");
 const config = readFileSync(configPath, "utf8");
+// The component recipes live in src/recipes, one module per component. Recipe-level assertions read
+// the whole registry so a new recipe cannot skip them.
+const recipeDir = join(root, "src/recipes");
+const recipeSource = readdirSync(recipeDir)
+  .filter((name) => name.endsWith(".ts") && name !== "index.ts")
+  .sort()
+  .map((name) => readFileSync(join(recipeDir, name), "utf8"))
+  .join(String.fromCharCode(10));
 const requiredFiles = [
   "AGENTS.md",
   "docs/brand-and-visual-language.md",
@@ -12,6 +20,11 @@ const requiredFiles = [
   "docs/architecture.md",
   "docs/accessibility-and-quality-gates.md",
   "tests/design-system.test.mjs",
+  "docs/components.md",
+  "tokens.json",
+  "tokens.css",
+  "fonts/fonts.css",
+  "fonts/fonts.json",
 ];
 
 const failures = [];
@@ -29,9 +42,11 @@ for (const [label, value] of [
 if (!config.includes('outdir: "styled-system"')) failures.push("Panda generated output directory is not explicitly configured.");
 if (!config.includes('actionPrimary: { value: "{colors.brand.500}" }')) failures.push("Primary actions must reference the canonical brand-blue token.");
 if (!config.includes('onAccent: { value: "{colors.neutral.900}" }')) failures.push("Yellow accent must use a dark foreground token.");
-if (!config.includes('minH: "44px"')) failures.push("Accessible 44px default target is missing from the shared recipes.");
-if (!config.includes("_focusVisible")) failures.push("Visible keyboard focus recipe is missing.");
-if (!config.includes("_motionReduce")) failures.push("Reduced-motion handling is missing.");
+if (!recipeSource.includes('minH: "control"')) failures.push("Recipes must use the 44px `control` size token as the default target.");
+if (!/control: \{ value: "44px"/.test(config)) failures.push("sizes.control must be 44px (WCAG 2.5.8 target).");
+if (!config.includes("strictTokens: true")) failures.push("strictTokens must be on: off-scale values have to fail to compile.");
+if (!recipeSource.includes("_focusVisible")) failures.push("Visible keyboard focus recipe is missing.");
+if (!recipeSource.includes("_motionReduce")) failures.push("Reduced-motion handling is missing.");
 
 const scan = scanRepository(root);
 failures.push(...scan.failures);

@@ -20,7 +20,7 @@ async function main() {
   if (!FORMATS.includes(format)) throw new Error("Unsupported format " + format + ". Supported: " + FORMATS.join(", "));
   const document = JSON.parse(readFileSync(resolve(input), "utf8"));
   // Keep the content contract authoritative: a selected profile must match the document profile.
-  const bytes = await renderDocument(document, format, { profileId: profileId || document.profile });
+  const bytes = await renderDocument(document, format, { profileId: profileId || document.profile, baseDir: dirname(resolve(input)) });
   const destination = resolve(output);
   const expectedExtension = format === "markdown" ? ".md" : "." + format;
   if (extname(destination).toLowerCase() !== expectedExtension) throw new Error("Output file extension must be " + expectedExtension);

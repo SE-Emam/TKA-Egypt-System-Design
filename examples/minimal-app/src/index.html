@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مشروع تجريبي — TKA Egypt</title>
+<!--__FONTS_LINK__-->
+<style>/*__TOKENS_CSS__*/</style>
+<style>/*__RECIPES_CSS__*/</style>
+<style>
+/* Page shell only: no palette, no radius, no spacing step of its own. */
+main{max-width:44rem;margin-inline:auto;padding:2rem 1rem;display:grid;gap:1.5rem}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}
+h1{font-family:var(--fonts-display);font-size:1.8rem;margin:0}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>لوحة المشروع</h1>
+    <button id="theme" class="tka-button tka-button--variant_secondary tka-button--size_md"
+            type="button" aria-pressed="false">الوضع الداكن</button>
+  </header>
+
+  <!-- Recipe 1: button, primary variant -->
+  <p><button class="tka-button tka-button--variant_primary tka-button--size_md" type="button">حفظ التغييرات</button></p>
+
+  <!-- Recipe 2: alert, warning tone. Tone is carried by icon plus text, not colour alone. -->
+  <div class="tka-alert tka-alert--tone_warning" role="status">
+    <svg class="tka-alert__icon" aria-hidden="true"><use href="#icon-triangle-alert"></use></svg>
+    <div class="tka-alert__content">
+      <p class="tka-alert__title">لم يتم حفظ المسودة</p>
+      <p class="tka-alert__description">تحقق من الاتصال ثم أعد المحاولة. الرابط https://tka.example/draft ما زال متاحًا.</p>
+    </div>
+  </div>
+
+  <p><a class="tka-link" href="https://tka.example">دليل الاستخدام</a></p>
+</main>
+<svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="icon-triangle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+</svg>
+<script>
+  const root = document.documentElement;
+  const toggle = document.getElementById("theme");
+  toggle.addEventListener("click", () => {
+    const dark = root.dataset.theme !== "dark";
+    root.dataset.theme = dark ? "dark" : "light";
+    toggle.setAttribute("aria-pressed", String(dark));
+  });
+</script>
+</body>
+</html>

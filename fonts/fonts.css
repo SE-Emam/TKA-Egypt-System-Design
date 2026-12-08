@@ -1,0 +1,73 @@
+/*
+ * TKA Egypt self-hosted product fonts (DS-3).
+ *
+ * Only the three product families are here: Readex Pro (body + heading), El Messiri
+ * (display) and Amiri (quotes). Baloo Bhaijaan 2 is a marketing surface family and is
+ * deliberately absent. Every file is SIL OFL 1.1; the licence text sits next to the font.
+ *
+ * The `* Fallback` faces are metric-matched stand-ins: they render before the woff2
+ * arrives and if it never arrives, with the same advance width and vertical metrics, so
+ * the layout does not jump. Values come from fonts/fonts.json.
+ *
+ * Generated-by-hand file: edit fonts/fonts.json and this file together; the font gate
+ * (tests/fonts.test.mjs) fails if they disagree.
+ */
+
+@font-face {
+  font-family: "Readex Pro";
+  src: url("readex-pro/ReadexPro.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Readex Pro Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Liberation Sans");
+  size-adjust: 99.01%;
+  ascent-override: 101.00%;
+  descent-override: 25.25%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "El Messiri";
+  src: url("el-messiri/ElMessiri.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "El Messiri Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Liberation Sans");
+  size-adjust: 158.88%;
+  ascent-override: 64.14%;
+  descent-override: 34.24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Amiri";
+  src: url("amiri/Amiri-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Amiri";
+  src: url("amiri/Amiri-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Amiri Fallback";
+  src: local("Times New Roman"), local("Liberation Serif");
+  size-adjust: 198.90%;
+  ascent-override: 56.51%;
+  descent-override: 31.87%;
+  line-gap-override: 0%;
+}
